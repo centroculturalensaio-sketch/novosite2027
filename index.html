@@ -1,0 +1,1792 @@
+<!doctype html>
+<html lang="pt-BR" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro Cultural Ensaio · Escola de teatro no Garcia, Salvador</title>
+<meta name="description" content="Escola de teatro e espaço cultural no Garcia, Salvador-BA, desde 2009. Curso de teatro, teatro infantil, teatro online, canto e oficinas de férias.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero-cena.jpg" as="image">
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 900;font-display:swap;src:url('assets/fonts/fraunces-latin.woff2') format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 900;font-display:swap;src:url('assets/fonts/fraunces-italic-latin.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:swap;src:url('assets/fonts/inter-latin.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/jbmono-latin.woff2') format('woff2')}
+
+:root{
+  --grafite:#1F1F21; --grafite-fundo:#171718; --sup:#2A2A2D; --sup2:#343438;
+  --creme:#F3EADB; --creme2:#E9DECB; --creme3:#DDD0BA;
+  --coral:#E0533D; --coral-esc:#C2432F; --coral-claro:#EE7A66;
+  --tinta:#1F1F21; --txt:#CFC7BA; --suave:#9E978D; --tinta2:#46413B; --tinta3:#6b645b;
+  --linha:rgba(243,234,219,.15); --linha-forte:rgba(243,234,219,.32);
+  --linha-esc:rgba(31,31,33,.15); --linha-esc-forte:rgba(31,31,33,.34);
+  --serif:'Fraunces','Iowan Old Style',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r-p:10px; --r-m:18px; --r-g:26px; --r-full:999px;
+  --wrap:1280px; --pad:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --topo-h:92px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--grafite)}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--creme);background:var(--grafite);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em;line-height:1.02}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2*var(--pad),var(--wrap));margin-inline:auto}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:fixed;top:8px;left:8px;z-index:300;background:var(--coral);color:#fff;padding:10px 16px;border-radius:var(--r-full);transform:translateY(-150%);transition:transform .2s}
+.pular:focus{transform:none}
+
+.grao{position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grao 1.1s steps(4) infinite}
+@keyframes grao{0%{transform:translate(0,0)}25%{transform:translate(-2%,1.5%)}50%{transform:translate(1.5%,-2%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}}
+.papel{background-color:var(--creme);background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+  radial-gradient(120% 80% at 10% 0%,rgba(255,255,255,.35),transparent 60%),radial-gradient(100% 80% at 100% 100%,rgba(120,90,60,.08),transparent 60%)}
+
+.rotulo{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--coral)}
+.rotulo::before{content:"";width:28px;height:1px;background:currentColor}
+.claro .rotulo{color:var(--coral-esc)}
+.it{font-style:italic}
+.mono{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+
+/* botões */
+.btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border-radius:var(--r-p);font-weight:600;font-size:.96rem;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transform:translate(var(--mx),var(--my));transition:transform .35s var(--ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:var(--coral-esc);box-shadow:0 12px 30px rgba(224,83,61,.3)}
+.btn-creme{background:var(--creme);color:var(--tinta)}
+.btn-creme:hover{background:#fff}
+.btn-linha{border-color:var(--linha-forte);color:var(--creme);background:rgba(31,31,33,.35)}
+.btn-linha:hover{border-color:var(--creme)}
+.claro .btn-linha{border-color:var(--linha-esc-forte);color:var(--tinta);background:transparent}
+.btn-escuro{background:var(--grafite);color:var(--creme)}
+.btn-escuro:hover{background:#000}
+.btn-p{min-height:46px;padding:0 20px;font-size:.9rem}
+.btn .play-ico{width:26px;height:26px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
+.btn .play-ico svg{width:10px;height:10px;fill:currentColor;margin-left:1px}
+.link-seta{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .2s}
+.link-seta:hover{color:var(--coral)}
+.claro .link-seta:hover{color:var(--coral-esc)}
+
+/* topo */
+.topo{position:fixed;top:0;left:0;right:0;z-index:100;color:var(--creme);transition:background-color .35s,box-shadow .35s}
+.topo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,16,.75),transparent);pointer-events:none;transition:opacity .35s}
+.topo.rolou{background:rgba(23,23,24,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--linha)}
+.topo.rolou::before{opacity:0}
+.topo-in{position:relative;width:min(100% - 2*var(--pad),var(--wrap));margin-inline:auto;height:var(--topo-h);display:flex;align-items:center;gap:28px;transition:height .35s var(--ease)}
+.marca img{height:60px;width:auto;transition:height .35s var(--ease)}
+.topo.rolou .topo-in{height:68px}
+.topo.rolou .marca img{height:44px}
+.menu{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,1.8vw,28px)}
+.menu a{text-decoration:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:6px 0;color:var(--txt)}
+.menu a:hover,.menu a.ativo{color:var(--creme)}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--coral);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.menu a:not(.btn):hover::after,.menu a.ativo:not(.btn)::after{transform:scaleX(1);transform-origin:left}
+.menu .btn{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:.9rem;color:#fff;margin-left:6px}
+.hamb{display:none;margin-left:auto;width:48px;height:48px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;cursor:pointer;position:relative}
+.hamb span{position:absolute;left:14px;right:14px;height:1.5px;background:var(--creme);transition:transform .3s var(--ease),top .3s var(--ease)}
+.hamb span:nth-child(1){top:19px}.hamb span:nth-child(2){top:27px}
+.hamb[aria-expanded="true"] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.hamb[aria-expanded="true"] span:nth-child(2){top:23px;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--grafite-fundo);min-height:min(860px,100svh);display:flex;align-items:center;padding-top:var(--topo-h)}
+.hero-bg{position:absolute;inset:-6% 0;z-index:-3;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 45%;transform:scale(1.04);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.12) translateX(-1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(18,18,19,.94) 0%,rgba(18,18,19,.78) 34%,rgba(18,18,19,.25) 62%,rgba(18,18,19,.55) 100%),linear-gradient(0deg,rgba(18,18,19,.85),transparent 35%)}
+.hero-spot{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;mix-blend-mode:screen;
+  background:radial-gradient(460px circle at var(--sx,65%) var(--sy,35%),rgba(224,83,61,.34),rgba(240,170,110,.10) 40%,transparent 70%)}
+.hero.spot-on .hero-spot{opacity:1}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding-block:clamp(48px,7vw,96px);width:min(100% - 2*var(--pad),var(--wrap));margin-inline:auto}
+.hero h1{font-size:clamp(4rem,10.4vw,9.6rem);line-height:.88;letter-spacing:-.02em;font-weight:420;text-transform:uppercase;margin:0 0 26px}
+.hero h1 .coral{color:var(--coral)}
+.hero .rotulo{color:var(--txt)}
+.hero .rotulo::before{display:none}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.laureas{display:flex;flex-direction:column;gap:18px;align-items:center}
+.laurea{display:flex;align-items:center;gap:2px;color:var(--creme);opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(.9s + var(--i,0)*.18s)}
+.carregado .laurea{opacity:1;transform:none}
+.carregado .laurea .flutua{animation:flutua 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--i,0)*-.9s)}
+@keyframes flutua{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.laurea .flutua{display:flex;align-items:center;gap:2px}
+.laurea svg{width:28px;height:70px;flex:none;opacity:.9}
+.laurea svg.dir{transform:scaleX(-1)}
+.laurea div{text-align:center;min-width:104px}
+.laurea small{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--coral-claro);margin-bottom:3px}
+.laurea strong{display:block;font-family:var(--serif);font-weight:460;font-size:1.15rem;line-height:1.05}
+.laurea span{display:block;font-size:.66rem;color:var(--txt);margin-top:3px;line-height:1.3}
+.claro .laurea{color:var(--tinta);opacity:1;transform:none}
+.claro .laurea span{color:var(--tinta3)}
+.claro .laurea small{color:var(--coral-esc)}
+.hero-rolar{position:absolute;left:var(--pad);bottom:22px;font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--suave);display:flex;align-items:center;gap:12px}
+.hero-rolar i{display:block;width:1px;height:40px;background:linear-gradient(var(--coral),transparent);animation:rolar 2.2s ease-in-out infinite}
+@keyframes rolar{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* reveals */
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:block;transform:translateY(112%);transition:transform 1.15s var(--ease);transition-delay:calc(var(--i,0)*.14s + .2s)}
+.carregado .ln>span{transform:none}
+.sobe{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease) .7s,transform .9s var(--ease) .7s}
+.carregado .sobe{opacity:1;transform:none}
+.revela{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.revela.visivel{opacity:1;transform:none}
+.revela-foto{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
+.revela-foto.visivel{clip-path:inset(0 0 0 0)}
+
+/* seções */
+.sec{padding-block:clamp(72px,8.5vw,130px);position:relative}
+.claro{color:var(--tinta)}
+.claro p,.claro li{color:var(--tinta2)}
+.escuro{background:var(--grafite);color:var(--creme)}
+.escuro2{background:var(--grafite-fundo)}
+.com-lado{position:relative}
+.lado{position:absolute;left:max(10px,calc((100vw - var(--wrap)) / 2 - 50px));top:clamp(80px,8.5vw,130px);writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--suave);display:flex;align-items:center;gap:14px;white-space:nowrap}
+.lado::after{content:"";width:1px;height:64px;background:currentColor;opacity:.5}
+.lado b{color:var(--coral);font-weight:500}
+.claro .lado{color:var(--tinta3)}
+.claro .lado b{color:var(--coral-esc)}
+@media (max-width:1439px){.lado{display:none}}
+.cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,68px)}
+.cab h2{font-size:clamp(2.5rem,5vw,4.6rem);margin-top:18px;font-weight:400}
+.cab .intro{font-size:1.04rem;max-width:42ch;padding-bottom:8px}
+.escuro .cab .intro{color:var(--txt)}
+.num-sec{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--coral)}
+/* SOBRE */
+.sobre-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,84px);align-items:center}
+.rasgada{position:relative;margin:0;padding:14px;filter:drop-shadow(0 18px 30px rgba(60,40,20,.22))}
+.rasgada .papel-foto{background:#fbf7ef;padding:12px 12px 14px;clip-path:polygon(1.5% 2%,6% .6%,12% 2.2%,19% .8%,27% 2%,34% .5%,41% 1.8%,49% .7%,56% 2.1%,63% .6%,71% 1.9%,78% .8%,86% 2%,93% .7%,98.6% 2.4%,99.3% 9%,98.2% 16%,99.4% 24%,98.3% 33%,99.2% 41%,98.1% 50%,99.3% 58%,98.2% 67%,99.4% 75%,98.3% 84%,99.2% 92%,98.4% 98%,92% 99.2%,85% 98%,78% 99.3%,70% 98.1%,63% 99.2%,55% 98%,48% 99.3%,40% 98.2%,33% 99.1%,26% 98%,19% 99.3%,12% 98.1%,5% 99.2%,1.4% 97.6%,.6% 90%,1.8% 82%,.7% 74%,1.7% 66%,.6% 57%,1.8% 49%,.7% 41%,1.7% 33%,.6% 24%,1.8% 16%,.8% 8%);transform:rotate(-1.4deg)}
+.rasgada .janela{position:relative;overflow:hidden;aspect-ratio:5/4;background:#222}
+.rasgada img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.rasgada figcaption{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta3);padding:10px 4px 0;transform:rotate(-1.4deg)}
+.sobre-txt h2{font-size:clamp(2.5rem,4.6vw,4.3rem);font-weight:400;margin:0 0 22px}
+.sobre-txt p+p{margin-top:14px}
+.sobre-txt p{font-size:1.05rem;max-width:50ch}
+.stats{display:flex;flex-wrap:wrap;gap:18px clamp(20px,3vw,44px);margin-top:34px;padding-top:26px;border-top:1px solid var(--linha-esc)}
+.stat{display:flex;align-items:center;gap:12px}
+.stat svg{width:30px;height:30px;stroke:var(--coral-esc);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stat strong{font-family:var(--serif);font-weight:440;font-size:clamp(1.9rem,2.6vw,2.5rem);line-height:1;display:flex;font-variant-numeric:tabular-nums}
+.stat strong .sinal{display:inline;color:var(--coral-esc);font-size:.7em;margin:0 1px 0 0}
+.stat span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3);margin-top:3px}
+
+/* promo */
+.promo-faixa{background:var(--coral);color:#fff;position:relative;overflow:hidden}
+.promo-faixa-in{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,56px);padding-block:clamp(26px,3.2vw,42px);flex-wrap:wrap;text-align:center}
+.promo-faixa p{font-family:var(--serif);font-size:clamp(2rem,4.2vw,3.5rem);line-height:1;letter-spacing:-.015em}
+.promo-faixa p small{font-size:.55em}
+.promo-faixa .btn-creme{color:var(--coral-esc)}
+
+/* CURSOS ícones */
+.mods{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.mod-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 12px 30px;background:transparent;border:0;border-left:1px solid var(--linha);cursor:pointer;color:var(--txt);transition:color .3s,background-color .3s}
+.mod-btn:first-child{border-left:0}
+.mod-btn svg{width:42px;height:42px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease),stroke .3s}
+.mod-btn span{font-family:var(--serif);font-size:1.3rem}
+.mod-btn small{font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;color:var(--suave)}
+.mod-btn:hover{color:var(--creme);background:rgba(243,234,219,.03)}
+.mod-btn:hover svg{transform:translateY(-5px)}
+.mod-btn[aria-selected="true"]{color:var(--creme);background:rgba(224,83,61,.08)}
+.mod-btn[aria-selected="true"] svg{stroke:var(--coral)}
+.mod-btn::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--coral);transform:scaleX(0);transition:transform .45s var(--ease)}
+.mod-btn[aria-selected="true"]::after{transform:scaleX(1)}
+.mod-painel{margin-top:clamp(28px,3vw,44px)}
+.mod-det{display:none;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.mod-det.ativo{display:grid;animation:entra .6s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mod-det .foto{position:relative;border-radius:var(--r-g);overflow:hidden;aspect-ratio:4/3;margin:0;background:var(--sup)}
+.mod-det .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mod-det .foto:hover img{transform:scale(1.05)}
+.mod-det .foto figcaption{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--creme);border-top:1px solid rgba(243,234,219,.45);padding-top:8px}
+.mod-det .n{font-family:var(--serif);font-style:italic;font-size:2.4rem;color:var(--coral);line-height:1}
+.mod-det h3{font-size:clamp(2rem,3.4vw,3.2rem);margin:8px 0 16px}
+.mod-det p{color:var(--txt);max-width:52ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none}
+.tags li{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--linha-forte);border-radius:var(--r-full);padding:7px 12px;color:var(--txt)}
+.claro .tags li{border-color:var(--linha-esc-forte);color:var(--tinta2)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.precos{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--creme)}
+.mini-tab{width:100%;border-collapse:collapse;margin-top:18px;font-size:.9rem}
+.mini-tab th,.mini-tab td{padding:8px 8px;border-bottom:1px solid var(--linha);text-align:center;color:var(--txt)}
+.mini-tab thead th{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);font-weight:500}
+.mini-tab tbody th{text-align:left;color:var(--creme);font-weight:600}
+
+/* ESPETÁCULOS film strip */
+.filme{position:relative;padding-block:30px;background:
+  radial-gradient(circle at 15px 14px,#1F1F21 5.5px,transparent 6px) 0 0/60px 28px repeat-x,
+  radial-gradient(circle at 15px 14px,#1F1F21 5.5px,transparent 6px) 0 100%/60px 28px repeat-x,
+  #131314;border-block:1px solid #0e0e0f}
+.filme-trilho{display:flex;gap:18px;overflow-x:auto;padding:4px max(var(--pad),calc((100vw - var(--wrap))/2)) 8px;scrollbar-width:none;cursor:grab;scroll-snap-type:x proximity}
+.filme-trilho::-webkit-scrollbar{display:none}
+.filme-trilho.arrastando{cursor:grabbing;scroll-snap-type:none}
+.quadro{position:relative;flex:0 0 clamp(230px,23vw,300px);scroll-snap-align:start;text-decoration:none;display:block;color:var(--creme)}
+.quadro .foto-q{position:relative;aspect-ratio:3/4;border-radius:var(--r-m);overflow:hidden;background:var(--sup);transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .4s;will-change:transform}
+.quadro:hover .foto-q{box-shadow:0 24px 40px rgba(0,0,0,.45)}
+.quadro img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .5s;filter:saturate(.9)}
+.quadro:hover img{transform:scale(1.06);filter:saturate(1.05)}
+.quadro .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(19,19,20,.18);transition:background-color .35s}
+.quadro .play i{width:62px;height:62px;border-radius:50%;border:1px solid rgba(243,234,219,.85);display:grid;place-items:center;background:rgba(19,19,20,.4);transition:transform .4s var(--ease),background-color .3s,border-color .3s}
+.quadro .play svg{width:18px;height:18px;fill:var(--creme);margin-left:3px}
+.quadro:hover .play i,.quadro:focus-visible .play i{transform:scale(1.1);background:var(--coral);border-color:var(--coral)}
+.quadro .classe{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;background:var(--creme);color:var(--tinta);border-radius:var(--r-full);padding:5px 10px}
+.quadro h3{font-size:1.45rem;margin-top:16px;font-weight:430}
+.quadro p{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-top:6px}
+.quadro .sinopse{font-family:var(--sans);font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--txt);margin-top:10px;line-height:1.5}
+.filme-dica{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.filme-dica .setas{display:flex;gap:10px}
+.redondo{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background-color .3s,border-color .3s}
+.redondo:hover{background:var(--coral);border-color:var(--coral)}
+.redondo svg{width:18px;height:18px}
+.datas{margin-top:18px;font-size:.95rem;color:var(--suave)}
+.datas a{color:var(--creme)}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--linha);background:var(--grafite-fundo);padding-block:16px}
+.marquee-trilho{display:flex;width:max-content;animation:corre 40s linear infinite}
+.marquee:hover .marquee-trilho{animation-play-state:paused}
+.marquee-grupo{display:flex;align-items:center;gap:34px;padding-right:34px}
+.marquee-grupo span{font-family:var(--serif);font-size:clamp(1.4rem,2.2vw,2rem);font-style:italic;white-space:nowrap;color:var(--txt)}
+.marquee-grupo i{width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* MÓDULOS timeline */
+.tempo{position:relative;margin-top:10px}
+.tempo-linha{position:absolute;left:5%;right:5%;top:39px;height:1px;background:var(--linha-esc-forte)}
+.tempo-linha i{display:block;height:100%;background:var(--coral);transform-origin:left;transform:scaleX(var(--prog,0));transition:transform .2s linear}
+.tempo-lista{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+.tempo-lista button{width:100%;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 6px;color:var(--tinta)}
+.tempo-lista .bola{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--creme);border:1px solid var(--linha-esc-forte);font-family:var(--serif);font-size:1.45rem;position:relative;transition:background-color .35s,color .35s,border-color .35s,transform .45s var(--ease);box-shadow:0 0 0 8px var(--creme)}
+.tempo-lista button:hover .bola{transform:translateY(-4px);border-color:var(--tinta)}
+.tempo-lista button[aria-selected="true"] .bola{background:var(--tinta);color:var(--creme);border-color:var(--tinta)}
+.tempo-lista .txt{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tempo-lista b{font-family:var(--serif);font-weight:450;font-size:1.35rem;margin-top:12px;line-height:1.1}
+.tempo-lista small{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3)}
+.tempo-det{margin-top:clamp(32px,4vw,52px);border-top:1px solid var(--linha-esc);padding-top:clamp(26px,3vw,40px)}
+.tempo-card{display:none;grid-template-columns:auto minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,60px);align-items:start}
+.tempo-card.ativo{display:grid;animation:entra .55s var(--ease)}
+.tempo-card .n{font-family:var(--serif);font-style:italic;font-size:clamp(3.4rem,6vw,5.6rem);line-height:.85;color:var(--coral-esc)}
+.tempo-card h3{font-size:clamp(1.9rem,3vw,2.8rem);margin-bottom:12px}
+.tempo-card p{max-width:54ch}
+.tempo-card .lado-info{border-left:1px solid var(--linha-esc);padding-left:clamp(16px,2vw,30px)}
+.tempo-card .lado-info div{padding:8px 0;border-bottom:1px dashed var(--linha-esc-forte);display:flex;justify-content:space-between;gap:12px;font-size:.95rem}
+.tempo-card .lado-info span{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta3);padding-top:4px}
+.mod-extras{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(18px,2.4vw,32px);margin-top:clamp(40px,5vw,64px)}
+.mod-extra{border-top:2px solid var(--tinta);padding-top:18px}
+.mod-extra h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin-bottom:14px;color:var(--coral-esc)}
+.mod-extra ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mod-extra li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--linha-esc-forte);padding-bottom:8px;font-size:.96rem}
+.mod-extra li span{font-family:var(--mono);font-size:.72rem;color:var(--tinta3);white-space:nowrap;padding-top:4px}
+.mod-extra p{font-size:.95rem}
+.nota-mostra{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--grafite);color:var(--creme);border-radius:var(--r-g);padding:clamp(22px,3vw,34px)}
+.nota-mostra svg{width:46px;height:46px;stroke:var(--coral);fill:none;stroke-width:1.3}
+.nota-mostra p{color:var(--txt)}
+.nota-mostra strong{color:var(--creme)}
+
+/* GRANDES NOMES */
+.nomes-grade{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.2vw,18px)}
+.nome{position:relative;margin:0;border-radius:var(--r-m);overflow:hidden;aspect-ratio:3/4;background:var(--sup);cursor:default}
+.nome:focus-visible{outline-offset:-3px}
+.nome img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.92);transition:transform 1s var(--ease),filter .6s}
+.nome::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,15,16,.92) 0%,rgba(15,15,16,.55) 38%,transparent 65%);transition:opacity .4s}
+.nome .cap{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
+.nome h3{font-size:clamp(1.05rem,1.35vw,1.35rem);font-weight:450;line-height:1.1}
+.nome p{font-size:.84rem;line-height:1.45;color:var(--txt);margin-top:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
+.nome .selo-cce{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-claro)}
+.nome:hover img,.nome:focus-within img,.nome.aberto img{transform:scale(1.06);filter:grayscale(.2) contrast(1.05)}
+.nome:hover p,.nome:focus-within p,.nome.aberto p{max-height:140px;opacity:1}
+.nome .idx{position:absolute;top:12px;left:12px;z-index:1;font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;color:var(--creme);opacity:.8}
+.creditos{margin-top:clamp(30px,3vw,44px);border-top:1px solid var(--linha);padding-top:18px}
+.creditos summary{cursor:pointer;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);list-style:none;display:flex;align-items:center;gap:10px}
+.creditos summary::-webkit-details-marker{display:none}
+.creditos summary::before{content:"+";color:var(--coral);font-size:1rem}
+.creditos[open] summary::before{content:"–"}
+.creditos ul{list-style:none;columns:3;gap:30px;margin-top:16px;font-size:.84rem;color:var(--suave)}
+.creditos li{break-inside:avoid;padding:3px 0}
+.creditos a{color:var(--txt)}
+/* PROFESSORES */
+.profs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,34px)}
+.prof{border-top:1px solid var(--linha);padding-top:18px}
+.prof .retrato{border-radius:var(--r-m);overflow:hidden;aspect-ratio:1/1;background:var(--sup);margin-bottom:16px}
+.prof .retrato img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04);transition:transform 1s var(--ease),filter .6s}
+.prof:hover .retrato img{transform:scale(1.05);filter:grayscale(.15)}
+.prof .papel{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-claro)}
+.prof h3{font-size:1.8rem;margin:6px 0 8px;font-weight:430}
+.prof p{font-size:.95rem;color:var(--txt)}
+.prof details{margin-top:10px}
+.prof summary{cursor:pointer;font-weight:600;font-size:.9rem;list-style:none;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid var(--creme)}
+.prof summary::-webkit-details-marker{display:none}
+.prof details p{margin-top:10px}
+
+/* ESPAÇO (creme) */
+.espaco-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);align-items:start}
+.espaco-fotos{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.espaco-fotos figure{margin:0;position:relative;border-radius:var(--r-m);overflow:hidden;aspect-ratio:4/3;background:var(--creme2)}
+.espaco-fotos figure:first-child{grid-row:span 2;aspect-ratio:auto}
+.espaco-fotos img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.espaco-fotos figure:hover img{transform:scale(1.05)}
+.espaco-txt h2{font-size:clamp(2.4rem,4.6vw,4.2rem);margin:18px 0 22px}
+.espaco-txt h2 .it{color:var(--coral-esc)}
+.espaco-txt p+p{margin-top:14px}
+.recursos{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border-top:1px solid var(--linha-esc)}
+.recursos li{padding:16px 14px 16px 0;border-bottom:1px solid var(--linha-esc);display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+.recursos svg{width:26px;height:26px;flex:none;stroke:var(--coral-esc);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.recursos b{display:block;font-weight:600;color:var(--tinta)}
+.recursos span{font-size:.86rem;color:var(--tinta3)}
+.festivais{margin-top:clamp(48px,6vw,80px)}
+.festivais h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--coral-esc);margin-bottom:26px}
+.festivais .laureas{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 10px;flex-direction:row}
+.festivais .laurea{justify-content:center}
+.salas-bloco{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);background:var(--grafite);color:var(--creme);border-radius:var(--r-g);padding:clamp(26px,4vw,52px)}
+.salas-bloco h3{font-size:clamp(2rem,3.2vw,2.9rem);margin:14px 0 16px}
+.salas-bloco p{color:var(--txt)}
+.salas{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-self:center}
+.salas li{border:1px solid var(--linha-forte);border-radius:var(--r-m);padding:16px 8px;text-align:center;transition:border-color .3s,transform .4s var(--ease)}
+.salas li:hover{border-color:var(--coral);transform:translateY(-4px)}
+.salas small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-claro)}
+.salas b{display:block;font-family:var(--serif);font-weight:400;font-size:1.2rem;margin-top:6px}
+.salas span{display:block;font-size:.72rem;color:var(--suave)}
+.salas-bloco .pag{margin-top:16px;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+
+/* TURMAS (escuro) */
+.turmas-tipos{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);margin-bottom:clamp(32px,4vw,52px)}
+.tipo{border:1px solid var(--linha);border-radius:var(--r-g);padding:clamp(22px,2.6vw,34px);background:var(--sup)}
+.tipo h3{font-size:clamp(1.7rem,2.4vw,2.2rem);margin:8px 0 10px}
+.tipo p{color:var(--txt);font-size:.97rem}
+.niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;list-style:none}
+.niveis li{border-radius:var(--r-m);background:var(--grafite);padding:16px 14px;border:1px solid var(--linha)}
+.niveis small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-claro)}
+.niveis b{display:block;font-family:var(--serif);font-weight:420;font-size:1.3rem;margin-top:4px}
+.tipo .quando{margin-top:18px;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.horarios{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tabela{width:100%;border-collapse:separate;border-spacing:0;font-size:.95rem}
+.tabela caption{text-align:left;font-family:var(--serif);font-size:1.5rem;margin-bottom:14px;color:var(--creme)}
+.tabela th,.tabela td{padding:13px 12px;text-align:center;border-bottom:1px solid var(--linha)}
+.tabela thead th{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);font-weight:500;border-bottom:1px solid var(--linha-forte)}
+.tabela tbody th{text-align:left;font-weight:600;color:var(--creme)}
+.tabela td{color:var(--txt);font-variant-numeric:tabular-nums}
+.tabela tbody tr{transition:background-color .25s}
+.tabela tbody tr:hover{background:rgba(224,83,61,.08)}
+.tabela-bloco{border:1px solid var(--linha);border-radius:var(--r-g);padding:clamp(16px,2vw,26px);background:rgba(42,42,45,.5)}
+.tabelas-lado{display:flex;flex-direction:column;gap:20px}
+.horarios-mini{list-style:none;display:flex;flex-direction:column}
+.horarios-mini li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linha);font-size:.95rem;color:var(--txt)}
+.horarios-mini li b{color:var(--creme);font-weight:600}
+
+/* FAQ creme */
+.faq{border-top:1px solid var(--linha-esc-forte)}
+.faq details{border-bottom:1px solid var(--linha-esc)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.7rem);font-weight:430}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha-esc-forte);position:relative;transition:background-color .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq details[open] summary i{background:var(--coral);border-color:var(--coral);color:#fff}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details>div{padding:0 60px 26px 4px;max-width:70ch}
+.faq a{color:var(--coral-esc)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,70px);align-items:start}
+.faq-grid .cab-lado h2{font-size:clamp(2.4rem,4.4vw,4rem);margin-top:18px}
+.faq-grid .cab-lado p{margin-top:18px}
+
+/* MATRÍCULA */
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,30px);position:relative}
+.passos::before{content:"";position:absolute;left:34px;right:34px;top:34px;height:1px;background:var(--linha-forte)}
+.passos::after{content:"";position:absolute;left:34px;right:34px;top:34px;height:1px;background:var(--coral);transform-origin:left;transform:scaleX(0);transition:transform 1.8s var(--ease) .3s}
+.passos.visivel::after,.revela.visivel .passos::after{transform:scaleX(1)}
+.passo{position:relative}
+.passo .bola{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--grafite);border:1px solid var(--linha-forte);font-family:var(--serif);font-size:1.45rem;position:relative;z-index:1;transition:background-color .4s,border-color .4s,transform .4s var(--ease)}
+.passo:hover .bola{background:var(--coral);border-color:var(--coral);transform:scale(1.06)}
+.passo h3{font-size:1.55rem;margin:22px 0 8px;font-weight:430}
+.passo p{color:var(--txt);font-size:.95rem}
+.passo p a{color:var(--creme)}
+.matricula-base{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.dados{border:1px solid var(--linha);border-radius:var(--r-g);padding:clamp(22px,2.6vw,34px);background:var(--sup)}
+.dados h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--coral-claro);margin-bottom:16px}
+.dados ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.dados li{padding:8px 0;border-bottom:1px solid var(--linha);font-size:.95rem;color:var(--txt)}
+.dados .aviso{margin-top:16px;font-size:.9rem}
+.matricula-cta{border-radius:var(--r-g);background:var(--coral);color:#fff;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.matricula-cta p{font-family:var(--serif);font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.05}
+.matricula-cta .acoes{margin-top:0}
+.planos-linha{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.plano-i{padding:24px 20px;border-left:1px solid var(--linha);display:flex;flex-direction:column;gap:6px}
+.plano-i:first-child{border-left:0;padding-left:0}
+.plano-i small{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.plano-i b{font-family:var(--serif);font-weight:420;font-size:1.9rem}
+.plano-i span{font-size:.88rem;color:var(--txt)}
+.plano-i a{font-size:.88rem;font-weight:600;color:var(--coral-claro);margin-top:4px}
+
+/* CONTATO creme */
+.contato-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,60px);align-items:center}
+.contato-esq h2{font-size:clamp(2.4rem,4.6vw,4.2rem);margin:18px 0 26px}
+.contato-foto{margin:0}
+.contato-lista{list-style:none;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.contato-lista li{padding:12px 0;border-top:1px solid var(--linha-esc);font-size:.96rem}
+.contato-lista li span{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta3);margin-bottom:3px}
+.contato-lista a{text-decoration:none}
+.contato-lista a:hover{color:var(--coral-esc)}
+.cartao-form{background:var(--grafite);color:var(--creme);border-radius:var(--r-g);padding:clamp(26px,3vw,44px);box-shadow:0 30px 60px rgba(60,40,20,.25);position:relative;overflow:hidden}
+.cartao-form h3{font-size:clamp(2rem,3vw,2.8rem);margin-bottom:8px}
+.cartao-form>p{font-size:.95rem;color:var(--txt)}
+.form{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:.98rem;color:var(--creme);background:var(--sup);border:1px solid var(--linha);border-radius:var(--r-p);padding:13px 14px;outline:none;transition:border-color .25s}
+.campo select option{color:var(--tinta)}
+.campo textarea{resize:vertical;min-height:96px}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--coral)}
+.form .btn{width:100%;margin-top:6px;justify-content:space-between}
+.form-nota{margin-top:14px;font-size:.82rem;color:var(--suave)}
+.mapa{margin-top:clamp(28px,4vw,52px);border-radius:var(--r-g);overflow:hidden;position:relative;background:var(--creme2);border:1px solid var(--linha-esc)}
+.mapa iframe{display:block;width:100%;height:360px;border:0;filter:grayscale(1) sepia(.45) contrast(1.12) brightness(.97)}
+.mapa .mapa-link{position:absolute;right:16px;bottom:16px}
+
+/* RODAPÉ */
+.rodape{background:var(--grafite-fundo);border-top:1px solid var(--linha);padding-top:clamp(48px,6vw,80px);color:var(--txt)}
+.rodape-in{display:grid;grid-template-columns:auto 1.3fr 1fr 1fr 1fr;gap:clamp(20px,3vw,44px);align-items:start}
+.rodape img.logo{height:62px;width:auto}
+.rodape p{margin-top:14px;font-size:.95rem;max-width:30ch}
+.rodape h4{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--coral-claro);margin-bottom:14px}
+.rodape ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.rodape a{text-decoration:none}
+.rodape a:hover{color:var(--creme)}
+.rodape li{overflow-wrap:normal}
+.rodape .tel{white-space:nowrap}
+.selo-gira{position:relative;width:136px;height:136px;display:grid;place-items:center;text-align:center}
+.selo-gira svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 22s linear infinite}
+.selo-gira svg text{font-family:var(--mono);font-size:11px;letter-spacing:.22em;fill:var(--creme);text-transform:uppercase}
+.selo-gira b{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--coral);font-weight:400;line-height:1.05}
+.selo-gira b small{display:block;font-size:1.6rem;font-style:normal}
+@keyframes gira{to{transform:rotate(360deg)}}
+.rodape-fim{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--linha);padding-block:20px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:250;background:rgba(12,12,13,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.aberto{display:flex;animation:entra .35s var(--ease)}
+.lb-in{width:min(100%,1000px);position:relative}
+.lb-in .video{aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:#000}
+.lb-in iframe{width:100%;height:100%;border:0}
+.lb-fechar{position:absolute;top:-52px;right:0;width:42px;height:42px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;color:var(--creme);cursor:pointer;font-size:1.3rem}
+.lb-leg{margin-top:12px;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+
+/* flutuantes */
+.zap{position:fixed;right:20px;bottom:20px;z-index:95;width:58px;height:58px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease)}
+.zap:hover{transform:scale(1.08)}
+.zap svg{width:28px;height:28px;fill:#fff}
+.zap::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--coral);animation:pulso 2.6s ease-out infinite}
+@keyframes pulso{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.barra-mobile{display:none}
+
+/* responsivo */
+@media (max-width:1100px){
+  .mods{grid-template-columns:repeat(3,1fr)}
+  .mod-btn:nth-child(4){border-left:0}
+  .mod-btn:nth-child(n+4){border-top:1px solid var(--linha)}
+  .nomes-grade{grid-template-columns:repeat(4,1fr)}
+  .rodape-in{grid-template-columns:auto 1fr 1fr}
+  .festivais .laureas{grid-template-columns:repeat(3,1fr)}
+  .planos-linha{grid-template-columns:1fr 1fr}
+  .plano-i:nth-child(3){border-left:0;padding-left:0}
+  .plano-i:nth-child(n+3){border-top:1px solid var(--linha)}
+}
+@media (max-width:960px){
+  :root{--topo-h:74px}
+  .menu{position:fixed;inset:0 0 0 0;background:var(--grafite-fundo);flex-direction:column;align-items:stretch;gap:0;padding:calc(var(--topo-h) + 16px) var(--pad) 40px;display:none;overflow-y:auto;z-index:-1}
+  .menu.aberto{display:flex;animation:entra .35s var(--ease)}
+  .menu a:not(.btn){font-family:var(--serif);font-size:2rem;letter-spacing:0;text-transform:none;padding:14px 0;border-bottom:1px solid var(--linha);color:var(--creme)}
+  .menu .btn{margin:24px 0 0;align-self:flex-start}
+  .hamb{display:block;position:relative;z-index:2}
+  .topo.rolou .topo-in,.topo-in{height:68px}
+  .marca img{height:46px}
+  .hero{min-height:0}
+  .hero-in{grid-template-columns:1fr;padding-block:56px 70px}
+  .laureas{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:10px 18px;margin-top:10px}
+  .hero::before{background:linear-gradient(90deg,rgba(18,18,19,.9),rgba(18,18,19,.55)),linear-gradient(0deg,rgba(18,18,19,.9),transparent 50%)}
+  .hero-bg img{object-position:60% 40%}
+  .hero-rolar{display:none}
+  .cab,.sobre-grid,.mod-det,.espaco-grid,.horarios,.turmas-tipos,.faq-grid,.matricula-base,.contato-grid,.salas-bloco{grid-template-columns:1fr}
+  .mod-det.ativo{display:grid}
+  .tempo-card{grid-template-columns:auto 1fr}
+  .tempo-card .lado-info{grid-column:2;border-left:0;padding-left:0}
+  .mod-extras{grid-template-columns:1fr}
+  .profs{grid-template-columns:1fr 1fr}
+  .passos{grid-template-columns:1fr 1fr}
+  .passos::before,.passos::after{display:none}
+  body{padding-bottom:76px}
+  .barra-mobile{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:96;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(23,23,24,.94);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .4s var(--ease)}
+  .barra-mobile.visivel{transform:none}
+  .barra-mobile .btn{min-height:50px;padding:0 14px}
+  .zap{display:none}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .hero h1{font-size:clamp(3.6rem,18vw,5.4rem)}
+  .laurea svg{width:20px;height:52px}
+  .laurea div{min-width:78px}
+  .laurea strong{font-size:1rem}
+  .stats{gap:18px 22px}
+  .mods{grid-template-columns:1fr 1fr}
+  .mod-btn:nth-child(odd){border-left:0}
+  .mod-btn:nth-child(n+3){border-top:1px solid var(--linha)}
+  .mod-btn{padding:24px 10px}
+  .tempo-linha{display:none}
+  .tempo-lista{grid-template-columns:1fr;gap:0}
+  .tempo-lista li{position:relative}
+  .tempo-lista li:not(:last-child)::before{content:"";position:absolute;left:31px;top:64px;bottom:-4px;width:1px;background:var(--linha-esc-forte)}
+  .tempo-lista button{flex-direction:row;text-align:left;align-items:center;gap:18px;padding:8px 0}
+  .tempo-lista .bola{width:62px;height:62px;flex:none;box-shadow:0 0 0 6px var(--creme);font-size:1.2rem}
+  .tempo-lista b{margin-top:0;display:block}
+  .tempo-lista small{display:block}
+  .tempo-lista button>span.txt{display:flex;flex-direction:column}
+  .tempo-card{grid-template-columns:1fr}
+  .tempo-card .lado-info{grid-column:1}
+  .nomes-grade{grid-template-columns:repeat(2,1fr)}
+  .nome p{max-height:140px;opacity:1}
+  .creditos ul{columns:1}
+  .profs{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr}
+  .passo{display:grid;grid-template-columns:56px 1fr;column-gap:16px}
+  .passo .bola{width:56px;height:56px;grid-row:span 2}
+  .passo h3{margin:4px 0 6px}
+  .recursos{grid-template-columns:1fr}
+  .salas{grid-template-columns:repeat(2,1fr)}
+  .festivais .laureas{grid-template-columns:repeat(2,1fr)}
+  .dados ul{grid-template-columns:1fr}
+  .niveis{grid-template-columns:1fr}
+  .contato-lista{grid-template-columns:1fr}
+  .rodape-in{grid-template-columns:1fr 1fr}
+  .selo-gira{grid-column:1/-1}
+  .nota-mostra{grid-template-columns:1fr}
+  .tabela th,.tabela td{padding:11px 6px;font-size:.84rem}
+  .planos-linha{grid-template-columns:1fr}
+  .plano-i{border-left:0;padding-left:0;border-top:1px solid var(--linha)}
+  .plano-i:first-child{border-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revela{opacity:1!important;transform:none!important}
+  .revela-foto{clip-path:none!important}
+  .ln>span{transform:none!important}
+  .sobe,.laurea{opacity:1!important;transform:none!important}
+  .passos::after{transform:scaleX(1)}
+  .tempo-linha i{transform:scaleX(1)!important}
+}
+/* ===== v5-j ===== */
+:root{--creme:#F7F4EE;--creme2:#EFEBE3;--creme3:#E4DFD5}
+.papel{background-color:var(--creme)}
+
+/* topo não fixo */
+.topo{position:absolute;background:transparent}
+.topo.rolou{background:transparent;backdrop-filter:none;box-shadow:none}
+.topo.rolou::before{opacity:1}
+.topo.rolou .topo-in{height:var(--topo-h)}
+.topo.rolou .marca img{height:54px}
+.topo .hamb{display:none!important}
+.topo .menu{padding-right:118px}
+
+/* botão sempre acessível */
+.menu-flutuante{position:fixed;top:18px;right:clamp(14px,2.4vw,32px);z-index:120;height:46px;padding:0 16px 0 14px;border-radius:var(--r-full);border:1px solid rgba(243,234,219,.35);background:rgba(23,23,24,.82);backdrop-filter:blur(8px);color:var(--creme);display:flex;align-items:center;gap:10px;cursor:pointer;transition:background-color .3s,border-color .3s,transform .3s var(--ease)}
+.menu-flutuante:hover{border-color:var(--coral);background:rgba(23,23,24,.95)}
+.menu-flutuante span{display:block;width:18px;height:1.5px;background:currentColor;position:absolute;left:14px}
+.menu-flutuante span:nth-child(1){top:17px}.menu-flutuante span:nth-child(2){top:22.5px}.menu-flutuante span:nth-child(3){top:28px}
+.menu-flutuante span:nth-child(3){width:12px}
+.menu-flutuante em{font-style:normal;font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;margin-left:24px}
+
+.menu-fundo{position:fixed;inset:0;z-index:130;background:rgba(10,10,11,.62);opacity:0;transition:opacity .4s var(--ease)}
+.menu-fundo.aberto{opacity:1}
+.menu-lateral{position:fixed;top:0;right:0;bottom:0;z-index:140;width:min(420px,92vw);background:var(--grafite-fundo);color:var(--creme);padding:26px clamp(22px,3vw,40px) 28px;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .5s var(--ease);overflow-y:auto;border-left:1px solid var(--linha);box-shadow:-30px 0 60px rgba(0,0,0,.35)}
+.menu-lateral.aberto{transform:none}
+.ml-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.ml-topo img{height:48px;width:auto}
+.ml-fechar{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha-forte);background:transparent;color:var(--creme);font-size:1.6rem;line-height:1;cursor:pointer}
+.ml-fechar:hover{border-color:var(--coral);color:var(--coral)}
+.ml-rotulo{font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--suave);margin:0 0 8px}
+.menu-lateral ol{list-style:none;margin:0;padding:0}
+.menu-lateral li a{display:flex;align-items:baseline;gap:18px;padding:11px 0;border-bottom:1px solid var(--linha);text-decoration:none;color:var(--txt);transition:color .25s,padding-left .3s var(--ease)}
+.menu-lateral li a b{font-family:var(--mono);font-weight:500;font-size:.68rem;letter-spacing:.14em;color:var(--suave);width:22px;flex:none}
+.menu-lateral li a span{font-family:var(--serif);font-size:1.55rem;line-height:1.1}
+.menu-lateral li.sub a span{font-size:1.1rem;font-family:var(--sans)}
+.menu-lateral li.sub a{padding-left:0}
+.menu-lateral li a:hover{color:var(--creme);padding-left:6px}
+.menu-lateral li a.ativo{color:var(--coral-claro)}
+.menu-lateral li a.ativo b{color:var(--coral)}
+.ml-base{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.ml-zap{color:var(--txt);font-size:.9rem;text-decoration:none;border-bottom:1px solid var(--linha-forte)}
+
+/* ingressos */
+.quadro{display:flex;flex-direction:column}
+.quadro-link{display:block;text-decoration:none;color:inherit}
+.ingresso{margin-top:18px;display:flex;align-items:stretch;text-decoration:none;color:#2a211a;background:#F7F4EE;border-radius:10px;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .35s var(--ease),box-shadow .35s;isolation:isolate}
+.ingresso::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.ingresso:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 16px 30px rgba(0,0,0,.38)}
+.ing-corpo{flex:1;padding:12px 14px 12px 16px;display:flex;flex-direction:column;gap:2px;position:relative;border-right:2px dashed rgba(42,33,26,.35)}
+.ing-corpo::before,.ing-corpo::after{content:"";position:absolute;right:-8px;width:14px;height:14px;border-radius:50%;background:var(--grafite-fundo)}
+.escuro2 .ing-corpo::before,.escuro2 .ing-corpo::after{background:#171718}
+.ing-corpo::before{top:-7px}.ing-corpo::after{bottom:-7px}
+.ing-corpo small{font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:#8a5a48}
+.ing-corpo b{font-family:var(--serif);font-weight:500;font-size:1.18rem;line-height:1.1;color:#1f1f21}
+.ing-meta{display:flex;gap:10px;margin-top:4px;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:#5d554c}
+.ing-meta i{font-style:normal}
+.ing-meta i+i::before{content:"· ";}
+.ing-canhoto{width:58px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--coral);color:#fff;position:relative}
+.ing-canhoto svg{width:20px;height:20px}
+.ing-canhoto small{font-family:var(--mono);font-size:.55rem;letter-spacing:.2em}
+
+/* prêmios */
+.premios-cab{max-width:720px;margin-bottom:34px}
+.premios-cab h3{font-family:var(--serif);font-weight:420;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.08;margin:12px 0 12px;color:var(--tinta);text-transform:none;letter-spacing:0}
+.premios-cab p{color:var(--tinta2);margin:0}
+.premios-destaque{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.premio{background:rgba(255,255,255,.55);border:1px solid var(--linha-esc);border-radius:var(--r-g);padding:30px 26px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.premio .laurea{display:flex;align-items:center;gap:6px;color:var(--tinta);opacity:1;transform:none;margin-bottom:18px}
+.premio .laurea svg{width:46px;height:112px;color:var(--coral-esc)}
+.premio .laurea div{min-width:120px;text-align:center}
+.premio .laurea small{font-size:.66rem}
+.premio .laurea strong{font-family:var(--serif);font-size:1.9rem;font-weight:500;display:block;line-height:1}
+.premio .laurea span{font-size:.62rem}
+.premio h4{font-family:var(--serif);font-weight:480;font-size:1.3rem;margin:0 0 8px;color:var(--tinta)}
+.premio p{margin:0;color:var(--tinta2);font-size:.95rem}
+.premios-outros-rot{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta3);margin:38px 0 18px}
+.festivais .premios-outros{grid-template-columns:repeat(4,1fr)}
+.festivais .premios-outros .laurea svg{width:30px;height:72px}
+.festivais .premios-outros .laurea strong{font-size:1.15rem}
+
+/* ambiente */
+.ambiente{margin-top:clamp(48px,6vw,84px)}
+.ambiente-cab h3{font-family:var(--serif);font-weight:420;font-size:clamp(1.6rem,2.6vw,2.3rem);margin:10px 0 22px;color:var(--tinta)}
+.ambiente-grade{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px}
+.ambiente-grade figure{margin:0;position:relative;border-radius:var(--r-m);overflow:hidden;background:var(--creme2)}
+.ambiente-grade .amb-g{grid-column:span 2;grid-row:span 2}
+.ambiente-grade figure:nth-child(6){grid-column:span 2}
+.ambiente-grade img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ambiente-grade figure:hover img{transform:scale(1.05)}
+.ambiente-grade figcaption{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(23,23,24,.7);padding:5px 10px;border-radius:var(--r-full)}
+
+/* modais */
+.modal{position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,10,11,.72);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.modal[hidden]{display:none}
+.modal.aberto{opacity:1}
+.modal-caixa{position:relative;background:var(--creme);color:var(--tinta);border-radius:var(--r-g);width:min(620px,100%);max-height:calc(100svh - 40px);overflow:auto;padding:clamp(26px,4vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(18px) scale(.98);transition:transform .4s var(--ease)}
+.modal.aberto .modal-caixa{transform:none}
+.modal-fechar{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--linha-esc-forte);background:transparent;color:var(--tinta);font-size:1.5rem;cursor:pointer;line-height:1}
+.modal-fechar:hover{border-color:var(--coral);color:var(--coral)}
+.mm h3{font-family:var(--serif);font-weight:420;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.08;margin:14px 0 14px}
+.mm p{color:var(--tinta2)}
+.mm-plano{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.mm-plano b{color:var(--coral-esc);font-weight:600}
+.mm-dados{list-style:none;padding:0;margin:16px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.mm-dados li{position:relative;padding-left:18px;font-size:.95rem;color:var(--tinta)}
+.mm-dados li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--coral)}
+.mm-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.btn-linha-esc{border:1px solid var(--linha-esc-forte);background:transparent;color:var(--tinta)}
+.btn-linha-esc:hover{border-color:var(--tinta)}
+.mm-end{font-family:var(--mono);font-size:.78rem;margin:14px 0 6px}
+#mm-copiado{color:var(--coral-esc);margin-left:8px}
+.mm-zap{font-size:.9rem;margin:6px 0}
+.mm-zap a{color:var(--tinta);font-weight:600}
+.mm-zap small{display:block;color:var(--tinta3);font-size:.78rem;margin-top:2px}
+.mm-reabrir{font-size:.82rem;margin:10px 0 0}
+
+.modal-nome .modal-caixa{width:min(980px,100%);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,3vw,40px);background:var(--grafite);color:var(--creme);padding:clamp(22px,3vw,40px)}
+.modal-nome .modal-fechar{color:var(--creme);border-color:var(--linha-forte);background:rgba(23,23,24,.6);z-index:2}
+.mn-foto{margin:0;position:relative;border-radius:var(--r-m);overflow:hidden;background:var(--sup);align-self:start}
+.mn-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05);display:block}
+.mn-foto figcaption{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(23,23,24,.7);padding:4px 8px;border-radius:var(--r-full)}
+.mn-txt h3{font-family:var(--serif);font-weight:420;font-size:clamp(2rem,3.6vw,3rem);line-height:1.02;margin:10px 0 6px}
+.mn-datas{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin:0 0 16px}
+.mn-bio p{color:var(--txt);margin:0 0 12px}
+.mn-txt h4{font-family:var(--mono);font-weight:500;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--coral-claro);margin:22px 0 8px}
+.mn-obras,.mn-links{margin:0;padding-left:18px;color:var(--txt)}
+.mn-links a{color:var(--creme)}
+.nome[role=button]{cursor:pointer}
+
+/* planos: 5 itens */
+.planos-linha{grid-template-columns:repeat(5,1fr)}
+
+@media (max-width:1100px){
+  .planos-linha{grid-template-columns:repeat(3,1fr)}
+  .plano-i:nth-child(3){border-left:1px solid var(--linha);padding-left:20px}
+  .plano-i:nth-child(4){border-left:0;padding-left:0}
+  .plano-i:nth-child(n+3){border-top:0}
+  .plano-i:nth-child(n+4){border-top:1px solid var(--linha)}
+  .premios-destaque{grid-template-columns:1fr 1fr}
+  .ambiente-grade{grid-template-columns:repeat(3,1fr);grid-auto-rows:170px}
+  .topo .menu{padding-right:110px}
+}
+@media (max-width:960px){
+  .topo .menu{display:none!important}
+  .topo .hamb{display:none!important}
+  .menu-lateral{width:min(400px,90vw)}
+}
+@media (max-width:768px){
+  .modal-nome .modal-caixa{grid-template-columns:1fr}
+  .mn-foto{max-width:280px}
+  .premios-destaque{grid-template-columns:1fr}
+  .ambiente-grade{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+}
+@media (max-width:680px){
+  .menu-flutuante{top:12px;height:44px;padding-right:12px}
+  .menu-flutuante em{display:none}
+  .menu-flutuante{width:44px;padding:0}
+  .menu-flutuante span{left:13px}
+  .mm-dados{grid-template-columns:1fr}
+  .planos-linha{grid-template-columns:1fr}
+  .plano-i{border-left:0!important;padding-left:0!important}
+  .ambiente-grade{grid-auto-rows:130px}
+  .premio .laurea svg{width:38px;height:92px}
+  .festivais .premios-outros{grid-template-columns:repeat(2,1fr)}
+  .modal{padding:10px;align-items:flex-end}
+  .modal-caixa{max-height:calc(100svh - 20px);border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .menu-lateral,.menu-fundo,.modal,.modal-caixa{transition:none}
+}
+.ambiente-grade{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:14px}
+.ambiente-grade figure{aspect-ratio:4/3}
+.ambiente-grade .amb-g{grid-column:auto;grid-row:auto}
+.ambiente-grade figure:nth-child(6){grid-column:auto}
+@media (max-width:768px){.ambiente-grade{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.ambiente-grade{grid-template-columns:1fr 1fr;gap:10px}}
+@media (max-width:1240px) and (min-width:961px){
+  .topo .menu{gap:18px;padding-right:112px}
+  .topo .menu a{white-space:nowrap}
+  .topo .menu a:not(.btn){font-size:.66rem;letter-spacing:.12em}
+}
+@media (max-width:1100px) and (min-width:961px){
+  .topo .menu{gap:14px}
+  .topo .menu a:not(.btn){font-size:.62rem;letter-spacing:.1em}
+}
+
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="grao" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="louro" viewBox="0 0 30 70"><path d="M24 4 C10 16 6 36 14 66" fill="none" stroke="currentColor" stroke-width="1.1"/><g fill="currentColor" opacity=".9"><ellipse cx="22" cy="9" rx="5" ry="2" transform="rotate(-50 22 9)"/><ellipse cx="17.5" cy="16" rx="5.5" ry="2.1" transform="rotate(-40 17.5 16)"/><ellipse cx="14" cy="24" rx="6" ry="2.2" transform="rotate(-30 14 24)"/><ellipse cx="11.8" cy="32" rx="6" ry="2.2" transform="rotate(-18 11.8 32)"/><ellipse cx="11" cy="40" rx="6" ry="2.2" transform="rotate(-6 11 40)"/><ellipse cx="11.6" cy="48" rx="5.6" ry="2.1" transform="rotate(8 11.6 48)"/><ellipse cx="13.4" cy="56" rx="5" ry="2" transform="rotate(20 13.4 56)"/><ellipse cx="27" cy="14" rx="4.6" ry="1.9" transform="rotate(30 27 14)"/><ellipse cx="22.5" cy="22" rx="5" ry="2" transform="rotate(38 22.5 22)"/><ellipse cx="19.5" cy="30" rx="5.2" ry="2" transform="rotate(46 19.5 30)"/><ellipse cx="18" cy="38" rx="5.2" ry="2" transform="rotate(56 18 38)"/><ellipse cx="18" cy="46" rx="5" ry="2" transform="rotate(66 18 46)"/><ellipse cx="19" cy="54" rx="4.6" ry="1.9" transform="rotate(74 19 54)"/></g></symbol>
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a class="marca" href="#inicio" aria-label="Centro Cultural Ensaio, início"><img src="assets/logo-cce.png" alt="Centro Cultural Ensaio" width="440" height="158"></a>
+    <button class="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#espetaculos">Espetáculos</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#nomes">Grandes nomes</a>
+      <a href="#espaco">O espaço</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn-coral btn-p magnetico" href="#matricula">Matrícula 2027</a>
+    </nav>
+  </div>
+</header>
+
+
+<button class="menu-flutuante" type="button" aria-expanded="false" aria-controls="menu-lateral" aria-label="Abrir menu lateral"><span></span><span></span><span></span><em>Menu</em></button>
+<div class="menu-fundo" hidden></div>
+<aside class="menu-lateral" id="menu-lateral" aria-label="Menu de seções" aria-hidden="true" inert>
+  <div class="ml-topo"><img src="assets/logo-cce.png" alt="Centro Cultural Ensaio" width="440" height="158"><button class="ml-fechar" type="button" aria-label="Fechar menu">×</button></div>
+  <p class="ml-rotulo">Navegação</p>
+  <nav><ol>
+      <li><a href="#inicio"><b>00</b><span>Início</span></a></li>
+      <li><a href="#sobre"><b>01</b><span>Sobre</span></a></li>
+      <li><a href="#cursos"><b>02</b><span>Cursos</span></a></li>
+      <li><a href="#espetaculos"><b>03</b><span>Espetáculos</span></a></li>
+      <li><a href="#modulos"><b>04</b><span>Módulos</span></a></li>
+      <li><a href="#nomes"><b>05</b><span>Grandes nomes</span></a></li>
+      <li><a href="#professores"><b>06</b><span>Professores</span></a></li>
+      <li><a href="#espaco"><b>07</b><span>O espaço</span></a></li>
+      <li class="sub"><a href="#premios"><b>·</b><span>Prêmios e festivais</span></a></li>
+      <li><a href="#turmas"><b>08</b><span>Turmas e horários</span></a></li>
+      <li><a href="#matricula"><b>09</b><span>Matrícula</span></a></li>
+      <li><a href="#duvidas"><b>10</b><span>Dúvidas</span></a></li>
+      <li><a href="#contato"><b>11</b><span>Contato</span></a></li>
+  </ol></nav>
+  <div class="ml-base">
+    <a class="btn btn-coral" href="#matricula">Faça sua matrícula</a>
+    <a class="ml-zap" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Centro%20Cultural%20Ensaio." target="_blank" rel="noopener">WhatsApp (71) 99716-7872</a>
+  </div>
+</aside>
+
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg" data-parallax-bg><img src="assets/hero-cena.jpg" alt="" width="1200" height="1200" fetchpriority="high"></div>
+  <div class="hero-spot" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-txt">
+      <h1>
+        <span class="ln" style="--i:0"><span>O palco</span></span>
+        <span class="ln" style="--i:1"><span class="coral">é teu.</span></span>
+      </h1>
+      <span class="rotulo sobe">Escola de teatro · Garcia · Salvador</span>
+      <div class="hero-acoes sobe">
+        <a class="btn btn-coral magnetico" href="#matricula">Faça sua matrícula</a>
+        <button class="btn btn-linha magnetico" type="button" data-video="3KCjIDjDEkI" aria-haspopup="dialog">Assistir vídeo <span class="play-ico" aria-hidden="true"><svg><use href="#play"/></svg></span></button>
+      </div>
+    </div>
+    <div class="laureas" aria-label="Festivais e prêmios dos projetos do CCE">
+      <div class="laurea" style="--i:0"><div class="flutua"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Prêmio</small><strong>FUNARTE</strong><span>Nelson Brasil Rodrigues</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div></div>
+      <div class="laurea" style="--i:1"><div class="flutua"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Festival</small><strong>FIAC</strong><span>Internacional de Artes Cênicas</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div></div>
+      <div class="laurea" style="--i:2"><div class="flutua"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Festival</small><strong>FILTE</strong><span>Latino-Americano de Teatro da Bahia</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div></div>
+    </div>
+  </div>
+  <div class="hero-rolar" aria-hidden="true"><i></i>Role para descobrir</div>
+</section>
+
+<!-- 01 SOBRE -->
+<section class="sec claro papel com-lado" id="sobre">
+  <span class="lado" aria-hidden="true"><b>01</b> Sobre</span>
+  <div class="wrap sobre-grid">
+    <figure class="rasgada revela-foto revela">
+      <div class="papel-foto">
+        <div class="janela"><img src="assets/sobre-grupo.jpg" alt="Alunos do Centro Cultural Ensaio em aula prática" width="1200" height="800" loading="lazy" data-parallax="0.06"></div>
+        <figcaption><span>Aula prática · CCE</span><span>35mm · Salvador</span></figcaption>
+      </div>
+    </figure>
+    <div class="sobre-txt revela" style="--d:.15s">
+      <h2>Um curso não ensinado, mas praticado.</h2>
+      <p>Teatro é comunicação, e esse é o principal ponto que a gente desenvolve com os alunos. Aqui a sala de aula vira sala de ensaio: teoria e prática juntas, pra quem quer perder a timidez, mandar bem na oratória ou seguir carreira artística.</p>
+      <p>O CCE fica no Garcia, desde 2009, e se mantém com cursos artísticos e profissionalizantes a preços populares.</p>
+      <div class="stats">
+        <div class="stat"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><div><strong><span data-conta="2009">2009</span></strong><span>Desde</span></div></div>
+        <div class="stat"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.6 7.6 8.4 1-6.2 5.8 1.7 8.3L16 22.6l-7.5 4.1 1.7-8.3L4 12.6l8.4-1z"/></svg><div><strong><span class="sinal">+</span><span data-conta="10">10</span></strong><span>Anos</span></div></div>
+        <div class="stat"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="4"/><circle cx="22" cy="13" r="3"/><path d="M4 26c0-4 3-7 7-7s7 3 7 7M18 26c0-3 2-6 5-6s5 2 5 5"/></svg><div><strong><span data-conta="10">10</span></strong><span>Grupos</span></div></div>
+        <div class="stat"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5h20v22H6z"/><path d="M16 5v22M6 17h20"/></svg><div><strong><span data-conta="5">5</span></strong><span>Salas</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<aside class="promo-faixa" aria-label="Promoção">
+  <div class="wrap promo-faixa-in revela">
+    <p>Comece por R$ 99,90<small>/mês</small></p>
+    <a class="btn btn-creme magnetico" href="https://pag.ae/81T3Bpijv" target="_blank" rel="noopener" data-pg="Promoção R$ 99,90 · Curso de Teatro">Quero essa <svg aria-hidden="true"><use href="#seta"/></svg></a>
+  </div>
+</aside>
+
+<!-- 02 CURSOS -->
+<section class="sec escuro com-lado" id="cursos">
+  <span class="lado" aria-hidden="true"><b>02</b> Cursos</span>
+  <div class="wrap">
+    <div class="cab revela">
+      <div>
+        <span class="rotulo">Cursos e modalidades</span>
+        <h2>Escolhe tua cena.<br><span class="it">A gente ensaia junto.</span></h2>
+      </div>
+      <p class="intro">Clica em cada modalidade pra ver turmas, idades, horários e valores. O Curso de Teatro Ensaio não é só pra quem quer seguir carreira artística.</p>
+    </div>
+    <div class="mods revela" role="tablist" aria-label="Modalidades">
+      <button class="mod-btn" role="tab" type="button" aria-selected="true" aria-controls="det-teatro" id="tab-teatro"><small>01</small>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8c5-2 9-1 14 2 5-3 9-4 14-2v20c-5-2-9-1-14 2-5-3-9-4-14-2z"/><path d="M20 10v20"/><path d="M11 14c2 0 4 .4 6 1M11 19c2 0 4 .4 6 1M23 15c2-.6 4-1 6-1M23 20c2-.6 4-1 6-1"/></svg>
+        <span>Teatro</span></button>
+      <button class="mod-btn" role="tab" type="button" aria-selected="false" aria-controls="det-infantil" id="tab-infantil"><small>02</small>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M14 17h.1M26 17h.1"/><path d="M13 23c2 3 4.5 4.5 7 4.5s5-1.5 7-4.5"/><path d="M20 6V3"/></svg>
+        <span>Infantil</span></button>
+      <button class="mod-btn" role="tab" type="button" aria-selected="false" aria-controls="det-online" id="tab-online"><small>03</small>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M14 33h12M20 28v5"/><path d="M17 14l8 4-8 4z"/></svg>
+        <span>Online</span></button>
+      <button class="mod-btn" role="tab" type="button" aria-selected="false" aria-controls="det-canto" id="tab-canto"><small>04</small>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="15" y="5" width="10" height="18" rx="5"/><path d="M10 19a10 10 0 0 0 20 0M20 29v6M14 35h12"/></svg>
+        <span>Canto</span></button>
+      <button class="mod-btn" role="tab" type="button" aria-selected="false" aria-controls="det-ferias" id="tab-ferias"><small>05</small>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="8" width="16" height="26" rx="3"/><path d="M16 8V5h8v3M12 16h16M17 34v3M23 34v3"/><circle cx="20" cy="24" r="3"/></svg>
+        <span>Férias</span></button>
+      <button class="mod-btn" role="tab" type="button" aria-selected="false" aria-controls="det-bolsa" id="tab-bolsa"><small>06</small>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="14" r="5"/><circle cx="26" cy="14" r="5"/><path d="M5 33c0-5 4-9 9-9s9 4 9 9M21 25c1.5-.6 3-1 5-1 5 0 9 4 9 9"/></svg>
+        <span>Bolsa</span></button>
+    </div>
+
+    <div class="mod-painel revela">
+      <article class="mod-det ativo" id="det-teatro" role="tabpanel" aria-labelledby="tab-teatro">
+        <figure class="foto"><img src="assets/curso-teatro-cor.jpg" alt="Turma do Curso de Teatro em aula prática" loading="lazy"><figcaption><span>Aula prática</span><span>35mm · Salvador</span></figcaption></figure>
+        <div>
+          <span class="n">01</span>
+          <h3>Curso de Teatro</h3>
+          <p>Pra iniciantes e pra quem já tem experiência. Preparação corporal e vocal, desinibição, improvisação, criação cênica, composição de personagem e história do teatro. Jovens e adultos, a partir dos 15 anos, no sistema modular.</p>
+          <ul class="tags"><li>Sáb, ter, qua e qui</li><li>Manhã, tarde e noite</li><li>15 a 65 anos</li><li>Mostra artística</li></ul>
+          <ul class="precos"><li>Plano Plus · 12 meses · R$ 190,00/mês</li><li>Plano Light · 6 meses · R$ 230,00/mês</li><li>Plano Padrão · R$ 250,00/mês</li></ul>
+          <div class="acoes">
+            <a class="btn btn-coral magnetico" href="https://pag.ae/81LzcM-zt" target="_blank" rel="noopener" data-pg="Curso de Teatro">Quero me matricular <svg aria-hidden="true"><use href="#seta"/></svg></a>
+            <a class="link-seta" href="#turmas">Ver horários</a>
+            <a class="link-seta" href="#modulos">Ver módulos</a>
+          </div>
+        </div>
+      </article>
+      <article class="mod-det" id="det-infantil" role="tabpanel" aria-labelledby="tab-infantil">
+        <figure class="foto"><img src="assets/infantil-criancas.jpg" alt="Crianças em oficina de teatro do Centro Cultural Ensaio" loading="lazy"><figcaption><span>Oficina de teatro · crianças</span><span>35mm · Salvador</span></figcaption></figure>
+        <div>
+          <span class="n">02</span>
+          <h3>Teatro Infantil</h3>
+          <p>Espaço de socialização e iniciação cultural e artística dos pequenos, com jogos de improviso, contação de histórias, musicalização e dança. Aos sábados, com as crianças separadas por faixa etária.</p>
+          <ul class="tags"><li>Nível I · 4 a 7 anos</li><li>Nível II · 8 a 11 anos</li><li>Nível III · 12 a 14 anos</li><li>Sábados · 08h às 10h</li></ul>
+          <div class="acoes">
+            <a class="btn btn-coral magnetico" href="https://pag.ae/7-fjNcSNQ" target="_blank" rel="noopener" data-pg="Teatro Infantil">Quero me matricular <svg aria-hidden="true"><use href="#seta"/></svg></a>
+            <a class="link-seta" href="#turmas">Ver turmas</a>
+          </div>
+        </div>
+      </article>
+      <article class="mod-det" id="det-online" role="tabpanel" aria-labelledby="tab-online">
+        <figure class="foto"><img src="assets/curso-ead-cor.jpg" alt="Aulas de teatro online do CCE" loading="lazy"><figcaption><span>Teatro EAD</span><span>Online</span></figcaption></figure>
+        <div>
+          <span class="n">03</span>
+          <h3>Teatro EAD (online)</h3>
+          <p>A mesma dinâmica do presencial levada para o online. Vídeos interativos, aulas práticas e teóricas gravadas e ao vivo, apostilas e certificado.</p>
+          <ul class="tags"><li>06 módulos</li><li>100 horas</li><li>Válido para DRT</li></ul>
+          <ul class="precos"><li>Promoção · Módulo 01 · de R$ 1.500,00 por R$ 450,00 · taxa única, sem acréscimos</li><li>Acesso por um semestre na plataforma da escola</li></ul>
+          <div class="acoes">
+            <a class="btn btn-coral magnetico" href="https://pag.ae/7XJia8_cP" target="_blank" rel="noopener" data-pg="Teatro EAD (online)">Quero a promoção <svg aria-hidden="true"><use href="#seta"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="mod-det" id="det-canto" role="tabpanel" aria-labelledby="tab-canto">
+        <figure class="foto"><img src="assets/canto-cor.jpg" alt="Alunos em exercício de expressão" loading="lazy"><figcaption><span>Expressão</span><span>35mm · Salvador</span></figcaption></figure>
+        <div>
+          <span class="n">04</span>
+          <h3>Aulas de Canto</h3>
+          <p>Respiração, afinação, projeção vocal, escalas, entonação e interpretação, com musicalização e expressão corporal. Em grupo ou aulas particulares, com Samuel Marques.</p>
+          <ul class="tags"><li>12 meses</li><li>Terça · 19:30h às 20:30h</li><li>Sábado · 13:00h às 14:00h</li><li>Particular · dias combinados</li></ul>
+          <div class="acoes">
+            <a class="btn btn-coral magnetico" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20as%20aulas%20de%20canto." target="_blank" rel="noopener">Quero me matricular <svg aria-hidden="true"><use href="#seta"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="mod-det" id="det-ferias" role="tabpanel" aria-labelledby="tab-ferias">
+        <figure class="foto"><img src="assets/ferias-cor.jpg" alt="Oficina de férias do CCE" loading="lazy"><figcaption><span>Oficina de férias</span><span>35mm · Salvador</span></figcaption></figure>
+        <div>
+          <span class="n">05</span>
+          <h3>Oficina de Férias · Curtas de Verão</h3>
+          <p>Atividades 100% práticas de comunicação, expressão corporal e oratória, com jogos teatrais e improvisação. Formatos de um, dois ou três meses.</p>
+          <ul class="precos"><li>1 mês · R$ 300,00</li><li>2 meses · R$ 500,00</li><li>3 meses · R$ 600,00</li></ul>
+          <table class="mini-tab">
+            <thead><tr><th scope="col">Férias 2027</th><th scope="col">Sábados</th><th scope="col">Terças</th><th scope="col">Quintas</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Turma 1</th><td>08:00h às 11:00h</td><td>08:00h às 11:00h</td><td>08:00h às 11:00h</td></tr>
+              <tr><th scope="row">Turma 2</th><td>13:00h às 16:00h</td><td>14:00h às 17:00h</td><td>14:00h às 17:00h</td></tr>
+              <tr><th scope="row">Turma 3</th><td>—</td><td>19:00h às 22:00h</td><td>19:00h às 22:00h</td></tr>
+            </tbody>
+          </table>
+          <div class="acoes">
+            <a class="btn btn-coral magnetico" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20a%20Oficina%20de%20F%C3%A9rias." target="_blank" rel="noopener">Quero me matricular <svg aria-hidden="true"><use href="#seta"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="mod-det" id="det-bolsa" role="tabpanel" aria-labelledby="tab-bolsa">
+        <figure class="foto"><img src="assets/bolsa-cor.jpg" alt="Ensaio com leitura de texto" loading="lazy"><figcaption><span>Ensaio</span><span>35mm · Salvador</span></figcaption></figure>
+        <div>
+          <span class="n">06</span>
+          <h3>Bolsa de Estudos</h3>
+          <p>Oportunidade para quem deseja desenvolver suas habilidades artísticas e participar da rotina artística e cultural da instituição, com contrapartidas de frequência, divulgação e apoio às produções. Para o Curso de Teatro.</p>
+          <div class="acoes">
+            <a class="btn btn-coral magnetico" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20a%20Bolsa%20de%20Estudos." target="_blank" rel="noopener">Perguntar no WhatsApp <svg aria-hidden="true"><use href="#seta"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ESPETÁCULOS -->
+<section class="sec escuro escuro2 com-lado" id="espetaculos" style="padding-bottom:0">
+  <span class="lado" aria-hidden="true"><b>03</b> Espetáculos</span>
+  <div class="wrap">
+    <div class="cab revela">
+      <div>
+        <span class="rotulo">Espetáculos e mostras</span>
+        <h2>Próximos<br><span class="it">espetáculos.</span></h2>
+      </div>
+      <p class="intro">Produzidos pelo Centro Cultural Ensaio, os espetáculos reafirmam o compromisso do grupo com a formação de plateia e a difusão do teatro para todas as idades.</p>
+    </div>
+  </div>
+  <div class="filme revela" id="galeria">
+    <div class="filme-trilho" id="filme-trilho">
+      <article class="quadro tilt"><a class="quadro-link" href="https://www.instagram.com/autodacompadecidabr" target="_blank" rel="noopener"><div class="foto-q"><span class="classe">Livre</span><img src="assets/poster-auto-da-compadecida.jpg" alt="Cartaz do espetáculo Auto da Compadecida" loading="lazy" draggable="false"><span class="play" aria-hidden="true"><i><svg><use href="#play"/></svg></i></span></div><h3>Auto da Compadecida</h3><p>Ariano Suassuna · Dir. Fábio Tavares</p><span class="sinopse">Já conta com quatorze temporadas na capital baiana. Na nova versão, a trama começa pelo fim: as personagens já começam mortas, no céu.</span></a><a class="ingresso" href="https://bileto.sympla.com.br/event/130753" target="_blank" rel="noopener" aria-label="Garantir ingresso: Auto da Compadecida (abre em nova aba)"><span class="ing-corpo"><small>Sympla · ingresso</small><b>Garantir ingresso</b><span class="ing-meta"><i>18 a 20 jun</i><i>Teatro Faresi</i></span></span><span class="ing-canhoto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><small>CCE</small></span></a></article>
+      <article class="quadro tilt"><a class="quadro-link" href="https://www.instagram.com/ossaltimbancosbr" target="_blank" rel="noopener"><div class="foto-q"><span class="classe">Livre</span><img src="assets/poster-saltimbancos.jpg" alt="Cartaz do espetáculo Os Saltimbancos" loading="lazy" draggable="false"><span class="play" aria-hidden="true"><i><svg><use href="#play"/></svg></i></span></div><h3>Os Saltimbancos</h3><p>Musical infantil · Chico Buarque</p><span class="sinopse">Quatro animais abandonam seus patrões e formam um grupo musical em busca de liberdade e justiça.</span></a><a class="ingresso" href="https://www.sympla.com.br/produtor/centroculturalensaio" target="_blank" rel="noopener" aria-label="Ver no Sympla: Os Saltimbancos (abre em nova aba)"><span class="ing-corpo"><small>Sympla · ingresso</small><b>Ver no Sympla</b><span class="ing-meta"><i>Musical infantil</i><i>Sympla do CCE</i></span></span><span class="ing-canhoto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><small>CCE</small></span></a></article>
+      <article class="quadro tilt"><a class="quadro-link" href="https://bileto.sympla.com.br/event/122178" target="_blank" rel="noopener"><div class="foto-q"><span class="classe">14 anos</span><img src="assets/poster-beijo-no-asfalto.jpg" alt="Cartaz do espetáculo O Beijo no Asfalto" loading="lazy" draggable="false"><span class="play" aria-hidden="true"><i><svg><use href="#play"/></svg></i></span></div><h3>O Beijo no Asfalto</h3><p>Nelson Rodrigues · Dir. Fábio Tavares · Ingressos</p><span class="sinopse">A hipocrisia social e o poder da imprensa sensacionalista a partir de um gesto simples e humano.</span></a><a class="ingresso" href="https://bileto.sympla.com.br/event/122178" target="_blank" rel="noopener" aria-label="Ver no Sympla: O Beijo no Asfalto (abre em nova aba)"><span class="ing-corpo"><small>Sympla · ingresso</small><b>Ver no Sympla</b><span class="ing-meta"><i>Nelson Rodrigues</i><i>Sympla</i></span></span><span class="ing-canhoto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><small>CCE</small></span></a></article>
+      <article class="quadro tilt"><a class="quadro-link" href="https://bileto.sympla.com.br/event/122488" target="_blank" rel="noopener"><div class="foto-q"><span class="classe">14 anos</span><img src="assets/poster-macbeth.jpg" alt="Cartaz do espetáculo Macbeth, Página 1606 do Livro" loading="lazy" draggable="false"><span class="play" aria-hidden="true"><i><svg><use href="#play"/></svg></i></span></div><h3>Macbeth – Página 1606 do Livro</h3><p>Shakespeare · Dir. Fábio Tavares · Ingressos</p><span class="sinopse">Leitura sombria, visual e física da tragédia do ambicioso general escocês.</span></a><a class="ingresso" href="https://bileto.sympla.com.br/event/122488" target="_blank" rel="noopener" aria-label="Ver no Sympla: Macbeth – Página 1606 do Livro (abre em nova aba)"><span class="ing-corpo"><small>Sympla · ingresso</small><b>Ver no Sympla</b><span class="ing-meta"><i>Shakespeare</i><i>Sympla</i></span></span><span class="ing-canhoto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><small>CCE</small></span></a></article>
+      <article class="quadro tilt"><a class="quadro-link" href="https://www.youtube.com/@centroculturalensaio_cce" target="_blank" rel="noopener"><div class="foto-q"><img src="assets/mostra-duo.jpg" alt="Mostra artística dos alunos do CCE" loading="lazy" draggable="false"><span class="play" aria-hidden="true"><i><svg><use href="#play"/></svg></i></span></div><h3>Mostras artísticas</h3><p>Alunos do CCE · YouTube</p><span class="sinopse">Ao final de cada módulo, os alunos sobem ao palco. As mostras são abertas ao público.</span></a><a class="ingresso" href="https://www.sympla.com.br/produtor/centroculturalensaio" target="_blank" rel="noopener" aria-label="Ver no Sympla: Mostras artísticas (abre em nova aba)"><span class="ing-corpo"><small>Sympla · ingresso</small><b>Ver no Sympla</b><span class="ing-meta"><i>Alunos do CCE</i><i>Sympla do CCE</i></span></span><span class="ing-canhoto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><small>CCE</small></span></a></article>
+      <article class="quadro tilt"><a class="quadro-link" href="https://www.youtube.com/@centroculturalensaio_cce" target="_blank" rel="noopener"><div class="foto-q"><img src="assets/cena-duo.jpg" alt="Cena de espetáculo com fumaça" loading="lazy" draggable="false"><span class="play" aria-hidden="true"><i><svg><use href="#play"/></svg></i></span></div><h3>Em cena</h3><p>Espetáculos · YouTube</p><span class="sinopse">Registros de cena dos espetáculos e mostras do CCE.</span></a><a class="ingresso" href="https://www.sympla.com.br/produtor/centroculturalensaio" target="_blank" rel="noopener" aria-label="Ver no Sympla: Em cena (abre em nova aba)"><span class="ing-corpo"><small>Sympla · ingresso</small><b>Ver no Sympla</b><span class="ing-meta"><i>Espetáculos CCE</i><i>Sympla do CCE</i></span></span><span class="ing-canhoto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><small>CCE</small></span></a></article>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(64px,8vw,120px)">
+    <div class="filme-dica">
+      <span>Arraste para o lado →</span>
+      <div class="setas">
+        <button class="redondo" type="button" data-filme="-1" aria-label="Voltar cartazes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="redondo" type="button" data-filme="1" aria-label="Avançar cartazes"><svg aria-hidden="true"><use href="#seta"/></svg></button>
+      </div>
+    </div>
+    <p class="datas">Datas e horários das próximas temporadas: acompanhe o <a href="https://www.instagram.com/centroculturalensaio" target="_blank" rel="noopener">Instagram do CCE</a>. O <strong>Grupo Solilóquios</strong>, nascido dentro do CCE, produz espetáculos de pesquisa, criação artística e formação de elenco, sob direção geral de Fábio Tavares.</p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-trilho">
+    <div class="marquee-grupo"><span>Auto da Compadecida</span><i></i><span>Os Saltimbancos</span><i></i><span>O Beijo no Asfalto</span><i></i><span>Macbeth</span><i></i><span>Mostras artísticas</span><i></i><span>Teatro Infantil</span><i></i></div>
+    <div class="marquee-grupo"><span>Auto da Compadecida</span><i></i><span>Os Saltimbancos</span><i></i><span>O Beijo no Asfalto</span><i></i><span>Macbeth</span><i></i><span>Mostras artísticas</span><i></i><span>Teatro Infantil</span><i></i></div>
+  </div>
+</div>
+
+<!-- 04 MÓDULOS -->
+<section class="sec claro papel com-lado" id="modulos">
+  <span class="lado" aria-hidden="true"><b>04</b> Módulos</span>
+  <div class="wrap">
+    <div class="cab revela">
+      <div>
+        <span class="rotulo">A evolução do aluno</span>
+        <h2>Tua jornada,<br><span class="it">módulo a módulo.</span></h2>
+      </div>
+      <p class="intro">Nos primeiros seis meses, tu participas das Aulas Livres, com jogos cênicos de improviso e introdução à interpretação. Depois, quem quer seguir passa pelos módulos das estéticas do teatro. Clica em cada etapa pra entender.</p>
+    </div>
+    <div class="tempo revela" id="tempo">
+      <div class="tempo-linha" aria-hidden="true"><i></i></div>
+      <div class="tempo-lista" role="tablist" aria-label="Módulos do curso">
+        <div role="presentation"><button role="tab" type="button" aria-selected="true" aria-controls="mc-1"><span class="bola">01</span><span class="txt"><b>Introdução à Interpretação</b><small>Início · Aulas Livres</small></span></button></div>
+        <div role="presentation"><button role="tab" type="button" aria-selected="false" aria-controls="mc-2"><span class="bola">02</span><span class="txt"><b>Realismo</b><small>Avançado</small></span></button></div>
+        <div role="presentation"><button role="tab" type="button" aria-selected="false" aria-controls="mc-3"><span class="bola">03</span><span class="txt"><b>Tragédia</b><small>Avançado</small></span></button></div>
+        <div role="presentation"><button role="tab" type="button" aria-selected="false" aria-controls="mc-4"><span class="bola">04</span><span class="txt"><b>Comédia</b><small>Avançado</small></span></button></div>
+        <div role="presentation"><button role="tab" type="button" aria-selected="false" aria-controls="mc-5"><span class="bola">05</span><span class="txt"><b>Formatura</b><small>Montagem final</small></span></button></div>
+      </div>
+      <div class="tempo-det">
+        <article class="tempo-card ativo" id="mc-1" role="tabpanel"><span class="n">01</span><div><h3>Introdução à Interpretação</h3><p>Comunicação e improviso: história do teatro, expressão corporal e vocal, análise de texto e construção de personagem. Inclui as Aulas Livres dos primeiros seis meses.</p></div><div class="lado-info"><div><span>Carga</span><b>128h</b></div><div><span>Etapa</span><b>Início</b></div><div><span>Fecha com</span><b>Mostra artística</b></div></div></article>
+        <article class="tempo-card" id="mc-2" role="tabpanel"><span class="n">02</span><div><h3>Realismo</h3><p>Introdução ao realismo, principais dramaturgos, naturalismo, cenário e encenação, e o realismo no teatro brasileiro.</p></div><div class="lado-info"><div><span>Carga</span><b>128h</b></div><div><span>Etapa</span><b>Avançado</b></div><div><span>Fecha com</span><b>Mostra artística</b></div></div></article>
+        <article class="tempo-card" id="mc-3" role="tabpanel"><span class="n">03</span><div><h3>Tragédia</h3><p>Estrutura da tragédia, teoria aristotélica, direção e interpretação, trabalho vocal e monólogos trágicos.</p></div><div class="lado-info"><div><span>Carga</span><b>128h</b></div><div><span>Etapa</span><b>Avançado</b></div><div><span>Fecha com</span><b>Mostra artística</b></div></div></article>
+        <article class="tempo-card" id="mc-4" role="tabpanel"><span class="n">04</span><div><h3>Comédia</h3><p>Improvisação, escrita cômica, expressão corporal e facial, voz e entonação, e montagem de esquetes.</p></div><div class="lado-info"><div><span>Carga</span><b>128h</b></div><div><span>Etapa</span><b>Avançado</b></div><div><span>Fecha com</span><b>Mostra artística</b></div></div></article>
+        <article class="tempo-card" id="mc-5" role="tabpanel"><span class="n">05</span><div><h3>Módulos de formatura</h3><p>Para concluir o curso, o aluno escolhe um dos dois módulos de formatura, ou faz os dois em sequência: Contemporâneo / Vanguarda ou Teatral Musical.</p></div><div class="lado-info"><div><span>Contemporâneo / Vanguarda</span><b>128h</b></div><div><span>Teatral Musical</span><b>256h</b></div></div></article>
+      </div>
+    </div>
+    <div class="mod-extras">
+      <div class="mod-extra revela"><h4>Optativos</h4><p>Módulos opcionais pra ampliar a formação.</p><ul><li>Corpo e Expressão <span>128h</span></li><li>Arte Circense <span>64h</span></li><li>Canto <span>64h</span></li></ul></div>
+      <div class="mod-extra revela" style="--d:.1s"><h4>Teatro Infantil</h4><p>Pra crianças e adolescentes, em salas separadas por idade, com jogos de improviso, contação de histórias, musicalização e dança.</p><ul><li>Nível I <span>4 a 7 anos</span></li><li>Nível II <span>8 a 11 anos</span></li><li>Nível III <span>12 a 14 anos</span></li></ul></div>
+      <div class="mod-extra revela" style="--d:.2s"><h4>Certificação</h4><p>A certificação do Curso de Teatro Ensaio está de acordo com as exigências do SATED para o encaminhamento ao registro na DRT.</p></div>
+    </div>
+    <div class="nota-mostra revela">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h30v20H5z"/><path d="M5 8c6 4 6 16 0 20M35 8c-6 4-6 16 0 20"/><path d="M14 34h12M20 28v6"/></svg>
+      <p><strong>Mostra artística:</strong> ao final de cada módulo, os alunos participam de uma mostra didática, avaliada por uma bancada de profissionais de teatro. No encerramento, é entregue o certificado de participação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 GRANDES NOMES -->
+<section class="sec escuro com-lado" id="nomes">
+  <span class="lado" aria-hidden="true"><b>05</b> Grandes nomes</span>
+  <div class="wrap">
+    <div class="cab revela">
+      <div>
+        <span class="rotulo">Inspiração</span>
+        <h2>Grandes nomes do<br><span class="it">teatro brasileiro.</span></h2>
+      </div>
+      <p class="intro">Atores, atrizes, diretores e dramaturgos que marcaram a história do teatro no Brasil. Passa o mouse pra ler sobre cada um e clica no retrato pra ver a biografia completa.</p>
+    </div>
+    <div class="nomes-grade">
+      <figure class="nome revela"  role="button" tabindex="0" aria-haspopup="dialog" data-nome="fernanda" aria-label="Ver biografia de Fernanda Montenegro"><span class="idx">01</span><img src="assets/nomes/fernanda-pb.jpg" alt="Retrato de Fernanda Montenegro" loading="lazy"><figcaption class="cap"><h3>Fernanda Montenegro</h3><p>Atriz, frequentemente chamada de “grande dama” da dramaturgia brasileira.</p></figcaption></figure>
+      <figure class="nome revela"  style="--d:.05s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="autran" aria-label="Ver biografia de Paulo Autran"><span class="idx">02</span><img src="assets/nomes/autran-pb.jpg" alt="Retrato de Paulo Autran" loading="lazy"><figcaption class="cap"><h3>Paulo Autran</h3><p>Ator de teatro, cinema e televisão, um dos grandes intérpretes brasileiros do século XX.</p></figcaption></figure>
+      <figure class="nome revela"  style="--d:.1s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="cacilda" aria-label="Ver biografia de Cacilda Becker"><span class="idx">03</span><img src="assets/nomes/cacilda-pb.jpg" alt="Retrato de Cacilda Becker" loading="lazy"><figcaption class="cap"><h3>Cacilda Becker</h3><p>Uma das maiores atrizes do teatro nacional e incentivadora da dramaturgia brasileira.</p></figcaption></figure>
+      <figure class="nome revela"  style="--d:.15s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="procopio" aria-label="Ver biografia de Procópio Ferreira"><span class="idx">04</span><img src="assets/nomes/procopio-pb.jpg" alt="Retrato de Procópio Ferreira" loading="lazy"><figcaption class="cap"><h3>Procópio Ferreira</h3><p>Ator, diretor e dramaturgo, considerado um dos maiores nomes do teatro brasileiro.</p></figcaption></figure>
+      <figure class="nome revela"  style="--d:.2s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="dercy" aria-label="Ver biografia de Dercy Gonçalves"><span class="idx">05</span><img src="assets/nomes/dercy-pb.jpg" alt="Retrato de Dercy Gonçalves" loading="lazy"><figcaption class="cap"><h3>Dercy Gonçalves</h3><p>Atriz e humorista, grande estrela do teatro de revista e do cinema brasileiro.</p></figcaption></figure>
+      <figure class="nome revela"  style="--d:.25s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="zecelso" aria-label="Ver biografia de Zé Celso Martinez Corrêa"><span class="idx">06</span><img src="assets/nomes/zecelso-pb.jpg" alt="Retrato de Zé Celso Martinez Corrêa" loading="lazy"><figcaption class="cap"><h3>Zé Celso Martinez Corrêa</h3><p>Diretor, ator e dramaturgo, figura central do teatro experimental brasileiro e do Teatro Oficina.</p></figcaption></figure>
+      <figure class="nome revela"  role="button" tabindex="0" aria-haspopup="dialog" data-nome="antunes" aria-label="Ver biografia de Antunes Filho"><span class="idx">07</span><img src="assets/nomes/antunes-pb.jpg" alt="Retrato de Antunes Filho" loading="lazy"><figcaption class="cap"><h3>Antunes Filho</h3><p>Diretor de teatro paulista, reconhecido como um dos principais encenadores do país.</p></figcaption></figure>
+      <figure class="nome revela"  style="--d:.05s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="boal" aria-label="Ver biografia de Augusto Boal"><span class="idx">08</span><img src="assets/nomes/boal-pb.jpg" alt="Retrato de Augusto Boal" loading="lazy"><figcaption class="cap"><h3>Augusto Boal</h3><p>Diretor e dramaturgo, criador do Teatro do Oprimido, difundido pelo mundo.</p></figcaption></figure>
+      <figure class="nome revela"  style="--d:.1s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="nelson" aria-label="Ver biografia de Nelson Rodrigues"><span class="idx">09</span><img src="assets/nomes/nelson-pb.jpg" alt="Retrato de Nelson Rodrigues" loading="lazy"><figcaption class="cap"><h3>Nelson Rodrigues</h3><p>Dramaturgo, autor de “O Beijo no Asfalto”, montado pelo CCE.</p><span class="selo-cce">No palco do CCE</span></figcaption></figure>
+      <figure class="nome revela"  style="--d:.15s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="suassuna" aria-label="Ver biografia de Ariano Suassuna"><span class="idx">10</span><img src="assets/nomes/suassuna-pb.jpg" alt="Retrato de Ariano Suassuna" loading="lazy"><figcaption class="cap"><h3>Ariano Suassuna</h3><p>Dramaturgo, autor de “Auto da Compadecida”, montado pelo CCE.</p><span class="selo-cce">No palco do CCE</span></figcaption></figure>
+      <figure class="nome revela"  style="--d:.2s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="marilia" aria-label="Ver biografia de Marília Pêra"><span class="idx">11</span><img src="assets/nomes/marilia-pb.jpg" alt="Retrato de Marília Pêra" loading="lazy"><figcaption class="cap"><h3>Marília Pêra</h3><p>Atriz, cantora e diretora teatral, premiada no teatro, no cinema e na televisão.</p></figcaption></figure>
+      <figure class="nome revela"  style="--d:.25s" role="button" tabindex="0" aria-haspopup="dialog" data-nome="lazaro" aria-label="Ver biografia de Lázaro Ramos"><span class="idx">12</span><img src="assets/nomes/lazaro-pb.jpg" alt="Retrato de Lázaro Ramos" loading="lazy"><figcaption class="cap"><h3>Lázaro Ramos</h3><p>Ator, diretor e escritor baiano, que começou a carreira em 1994 no grupo Olodum.</p><span class="selo-cce">Da Bahia</span></figcaption></figure>
+    </div>
+    <details class="creditos">
+      <summary>Créditos das fotos (Wikimedia Commons)</summary>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Fernanda_Montenegro_em_2023.png" target="_blank" rel="noopener">Fernanda Montenegro</a>: Globoplay Novelas, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Paulo_Autran.jpg" target="_blank" rel="noopener">Paulo Autran</a>: J. Freitas/ABr, <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Cacilda_Becker_em_%E2%80%9CEm_moeda_corrente_do_pa%C3%ADs%E2%80%9D.tif" target="_blank" rel="noopener">Cacilda Becker</a>: autor desconhecido (Arquivo Nacional), Domínio público</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Proc%C3%B3pio_Ferreira_(1898-1979).jpg" target="_blank" rel="noopener">Procópio Ferreira</a>: Scna0122, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Dercy-goncalves_(cropped).jpg" target="_blank" rel="noopener">Dercy Gonçalves</a>: Andréa Farias, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Celso_Martinez_Corr%C3%AAa_(4863125533)_(cropped).jpg" target="_blank" rel="noopener">Zé Celso Martinez Corrêa</a>: Produção Cultural no Brasil, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Francisco_Antunes_Filho.jpg" target="_blank" rel="noopener">Antunes Filho</a>: autor desconhecido, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Augusto_Boal.jpg" target="_blank" rel="noopener">Augusto Boal</a>: AnnMari, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Nelson_Rodrigues_(1971).jpg" target="_blank" rel="noopener">Nelson Rodrigues</a>: autor desconhecido (Arquivo Nacional), Domínio público</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Ariano_Suassuna.jpg" target="_blank" rel="noopener">Ariano Suassuna</a>: Wilson Dias/ABr, <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Mar%C3%ADlia_P%C3%AAra%2C_2012_(cropped).jpg" target="_blank" rel="noopener">Marília Pêra</a>: Ministério da Cultura, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:2025-05-31_Entrevista_com_L%C3%A1zaro_Ramos_e_Marcelo_Tas_(54563533052)_(cropped)_(cropped).jpg" target="_blank" rel="noopener">Lázaro Ramos</a>: Fronteiras do Pensamento, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></li>
+      </ul>
+      <p style="font-size:.82rem;color:var(--suave);margin-top:8px">Fotos recortadas e convertidas em preto e branco.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 06 PROFESSORES -->
+<section class="sec escuro escuro2 com-lado" id="professores">
+  <span class="lado" aria-hidden="true"><b>06</b> Professores</span>
+  <div class="wrap">
+    <div class="cab revela">
+      <div><span class="rotulo">Professores e equipe</span><h2>Quem te acompanha<br><span class="it">nos ensaios.</span></h2></div>
+      <p class="intro">Artistas que estão em cena e levam essa prática pra sala de aula.</p>
+    </div>
+    <div class="profs">
+      <article class="prof revela"><div class="retrato"><img src="assets/prof-fabio-tavares-pb.jpg" alt="Fábio Tavares" loading="lazy"></div><span class="papel">Fundador, Diretor Geral e Coordenador Geral dos Cursos</span><h3>Fábio Tavares</h3><p>Diretor artístico, produtor cultural, gestor de eventos e dramaturgo. Escreveu, dirigiu e produziu “Lenda das Yabás” (2012), “Fé” (2017), “Velório” (2019) e “Temporada Final” (2022).</p><details><summary>Ler bio completa</summary><p>Produziu e dirigiu espetáculos como “O Auto da Compadecida” (Ariano Suassuna – 2022) e “Navalha na Carne” (Plínio Marcos – 2023). Seus projetos participaram de festivais e editais como o Prêmio FUNARTE Nelson Brasil Rodrigues, FILTE, FIAC, Palco Giratório (SESC), Festival de Guaramiranga (SESC) e Programa Aldir Blanc Bahia – SecultBA.</p></details></article>
+      <article class="prof revela" style="--d:.08s"><div class="retrato"><img src="assets/prof-alice-suzart-pb.jpg" alt="Alice Suzart" loading="lazy"></div><span class="papel">Expressão corporal</span><h3>Alice Suzart</h3><p>Professora de expressão corporal voltada para a conscientização, exploração do espaço cênico e desenvolvimento do corpo em cena. Pratica dança desde criança.</p><details><summary>Ler bio completa</summary><p>Começou a ministrar aulas de flexibilidade em 2015. Qualificou-se com a formação de coreógrafos “Trilhando Caminhos” (2020) e o curso Corpo e Movimento com Aisha Britto (2021). Foi uma das sócias fundadoras do Estúdio Flutuarte Pole Dance.</p></details></article>
+      <article class="prof revela" style="--d:.16s"><div class="retrato"><img src="assets/prof-alex-moura-pb.jpg" alt="Alex Moura" loading="lazy"></div><span class="papel">Ator e professor</span><h3>Alex Moura</h3><p>Ator profissional, licenciando em Teatro pela UFBA, com quinze anos de experiência teatral, há quase treze anos no CCE, sendo seis deles como docente.</p><details><summary>Ler bio completa</summary><p>Atuou em “A tempestade”, “As três irmãs”, “Macbeth – As maldições do Rei”, “Vermelho chumbo”, entre outras. Dirigiu “Encontros em Tchekhov”, “À sombra do cerejal”, “A matriarca”, “Flor sem perfume”, entre outras.</p></details></article>
+      <article class="prof revela"><div class="retrato"><img src="assets/prof-augusto-barbosa-pb.jpg" alt="Augusto Barbosa" loading="lazy"></div><span class="papel">Ator e professor</span><h3>Augusto Barbosa</h3><p>Ator formado pelo Curso de Teatro do Centro Cultural Ensaio. Integrou o elenco e a produção de “Auto da Compadecida”, “Improvisórios” e “Navalha na Carne”.</p><details><summary>Ler bio completa</summary><p>Participou da equipe técnica do espetáculo “Temporada Final” e possui formação em curso profissionalizante em Áudio Visual pela Infinity School.</p></details></article>
+      <article class="prof revela" style="--d:.08s"><div class="retrato"><img src="assets/prof-thales-moreira-pb.jpg" alt="Thales Moreira" loading="lazy"></div><span class="papel">Interpretação teatral e improviso</span><h3>Thales Moreira</h3><p>Formado pelo Centro Cultural Ensaio, começou sua carreira profissional em 2018 e atuou em mostras como “Um inimigo do povo” (2019) e “Prometeu Acorrentado” (2019).</p><details><summary>Ler bio completa</summary><p>Atuou em espetáculos profissionais como “Velório” (2019), “Temporada Final” (2022) e “Auto da Compadecida” (2023/2024), dirigidos por Fábio Tavares. É professor do módulo de interpretação teatral e improviso no CCE.</p></details></article>
+      <article class="prof revela" style="--d:.16s"><div class="retrato"><img src="assets/prof-samuel-marques-pb.jpg" alt="Samuel Marques" loading="lazy"></div><span class="papel">Canto</span><h3>Samuel Marques</h3><p>Participou do The Voice Brasil e tem formação lírica. Ministra aulas de canto popular no Centro Cultural Ensaio, em grupo ou individuais.</p><details><summary>Ler bio completa</summary><p>Ficou conhecido nacionalmente ao cantar “Feeling Good”, de Nina Simone, no The Voice Brasil em 2019, fazendo o técnico Michel Teló virar a cadeira. Bacharelando em canto lírico pela UFBA.</p></details></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 O ESPAÇO -->
+<section class="sec claro papel com-lado" id="espaco">
+  <span class="lado" aria-hidden="true"><b>07</b> O espaço</span>
+  <div class="wrap">
+    <div class="espaco-grid">
+      <div class="espaco-fotos revela-foto revela">
+        <figure><img src="assets/sala-palco-q.jpg" alt="Sala com palco do Centro Cultural Ensaio" loading="lazy" data-parallax="0.05"></figure>
+        <figure><img src="assets/espaco-sala-espelho.jpg" alt="Sala de aula com espelhos" loading="lazy"></figure>
+        <figure><img src="assets/espaco-recepcao.jpg" alt="Recepção do Centro Cultural Ensaio" loading="lazy"></figure>
+      </div>
+      <div class="espaco-txt revela" style="--d:.15s">
+        <span class="rotulo">O teatro · Garcia, Salvador</span>
+        <h2>Um espaço pra criar, no <span class="it">coração artístico</span> de Salvador</h2>
+        <p>Sediado no tradicional e artístico Bairro do Garcia, o Centro Cultural Ensaio é rodeado por espaços culturais, fica perto do TCA (Teatro Castro Alves), próximo às Faculdades de Teatro e Artes Plásticas e divide o território com grandes artistas que moram no bairro.</p>
+        <p>Além da formação de plateia, a gente se dedica à formação e preparação de artistas através dos cursos, oficinas e preparação de elenco. Mesmo sem apoio governamental ou patrocínio, em 2009 o CCE abriu as portas e se mantém vivo e ativo. Hoje residem aqui dez grupos artísticos.</p>
+        <ul class="recursos">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="2"/><path d="M4 20l7-6 6 5 4-3 7 6"/></svg><div><b>Salas amplas e ventiladas</b><span>Até 40 pessoas por sala</span></div></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="14" height="20" rx="1"/><path d="M23 8v16M21 24h4M8 28h16"/></svg><div><b>Espelho, barras e tablado</b><span>E som para aulas e ensaios</span></div></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 14h20v4a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M10 14V8a3 3 0 0 1 6 0"/></svg><div><b>02 vestiários e recepção</b><span>Estrutura para alunos e grupos</span></div></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 18v-5a3 3 0 0 1 6 0v5M21 18v-5a3 3 0 0 1 6 0v5"/><path d="M9 18h14v6H9zM8 24v3M24 24v3"/></svg><div><b>Sala de estar</b><span>E área de leitura</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ambiente revela">
+      <div class="ambiente-cab"><span class="rotulo">Por dentro do CCE</span><h3>Salas, estúdio, recepção e cantinhos de espera</h3></div>
+      <div class="ambiente-grade">
+        <figure><img src="assets/amb-estudio-foto.jpg" alt="Sala de ensaio ampla com janelas e espelho" loading="lazy"><figcaption>Sala de ensaio</figcaption></figure>
+        <figure><img src="assets/amb-estudio-tripes.jpg" alt="Estúdio com iluminação de cena e tripé" loading="lazy"><figcaption>Estúdio</figcaption></figure>
+        <figure><img src="assets/amb-estar.jpg" alt="Sala de estar com sofás" loading="lazy"><figcaption>Sala de estar</figcaption></figure>
+        <figure><img src="assets/amb-espera.jpg" alt="Corredor com pufes coloridos" loading="lazy"><figcaption>Área de espera</figcaption></figure>
+        <figure><img src="assets/amb-estar2.jpg" alt="Espaço de convivência com sofás" loading="lazy"><figcaption>Espaço de convivência</figcaption></figure>
+        <figure><img src="assets/amb-sala-espelho.jpg" alt="Sala de estar com sofás e mapa" loading="lazy"><figcaption>Recepção e estar</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="festivais revela" id="premios">
+      <div class="premios-cab">
+        <span class="rotulo">Prêmios e festivais</span>
+        <h3>Festivais e premiações por onde passaram os projetos do CCE</h3>
+        <p>As produções e os artistas do Ensaio vêm se destacando e participando de festivais e premiações. Estes são os três nomes que abrem essa lista no site do CCE.</p>
+      </div>
+      <div class="premios-destaque">
+        <article class="premio"><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Prêmio</small><strong>FUNARTE</strong><span>Nelson Brasil Rodrigues</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><h4>Prêmio FUNARTE Nelson Brasil Rodrigues</h4><p>Premiação da Funarte, a Fundação Nacional de Artes, ligada ao Ministério da Cultura, que leva o nome do dramaturgo Nelson Brasil Rodrigues. O site do CCE cita o prêmio entre as premiações dos projetos do Ensaio.</p></article>
+        <article class="premio"><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Festival</small><strong>FIAC</strong><span>Internacional de Artes Cênicas</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><h4>FIAC · Festival Internacional de Artes Cênicas</h4><p>Festival internacional dedicado às artes cênicas, com espetáculos e grupos de diferentes lugares. Aparece no site do CCE entre os festivais de que participaram as produções e os artistas do Ensaio.</p></article>
+        <article class="premio"><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Festival</small><strong>FILTE</strong><span>Latino-Americano de Teatro da Bahia</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><h4>FILTE · Festival Latino-Americano de Teatro da Bahia</h4><p>Festival de teatro realizado na Bahia, com grupos latino-americanos. Também está na lista de festivais e premiações dos projetos do CCE.</p></article>
+      </div>
+      <p class="premios-outros-rot">Outros festivais, mostras e editais</p>
+      <div class="laureas premios-outros">
+        <div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Edital</small><strong>Manuel Lopes Pontes</strong><span>FUNCEB</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Mostra</small><strong>Cariri de Culturas</strong><span>&nbsp;</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Festival</small><strong>FIT Ipitanga</strong><span>Nacional de Teatro</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Mostra</small><strong>MUST</strong><span>Universitária Salvador de Teatro · UFBA</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Festival</small><strong>Espicha Verão</strong><span>Bahiatursa</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Festival</small><strong>Home Theater</strong><span>Internacional de Cenas · RJ</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div><div class="laurea"><svg aria-hidden="true"><use href="#louro"/></svg><div><small>Festival</small><strong>Palco Giratório</strong><span>SESC</span></div><svg class="dir" aria-hidden="true"><use href="#louro"/></svg></div>
+      </div>
+    </div>
+
+    <div class="salas-bloco revela" id="locacao">
+      <div>
+        <span class="rotulo">Locação de salas</span>
+        <h3>Espaços pra ensaiar, criar e realizar</h3>
+        <p>As salas são alugadas para festas, ensaios e apresentações, feiras, congressos, exposições, filmagens, reuniões e seminários. Cada sala comporta, confortavelmente, até 40 pessoas.</p>
+        <p class="pag">Pagamento: valor fixo mensal · por hora · porcentagem</p>
+        <div class="acoes"><a class="btn btn-coral magnetico" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20loca%C3%A7%C3%A3o%20de%20salas." target="_blank" rel="noopener">Consultar locação <svg aria-hidden="true"><use href="#seta"/></svg></a></div>
+      </div>
+      <ul class="salas">
+        <li><small>Sala 1</small><b>11,1 × 14,2</b><span>alt. 2,9</span></li>
+        <li><small>Sala 2</small><b>7 × 14</b><span>alt. 6</span></li>
+        <li><small>Sala 3</small><b>14,2 × 11</b><span>alt. 2,9</span></li>
+        <li><small>Sala 4</small><b>14,2 × 11</b><span>alt. 2,9</span></li>
+        <li><small>Sala 5</small><b>5 × 5</b><span>alt. 2,9</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 08 TURMAS -->
+<section class="sec escuro com-lado" id="turmas">
+  <span class="lado" aria-hidden="true"><b>08</b> Turmas</span>
+  <div class="wrap">
+    <div class="cab revela">
+      <div><span class="rotulo">Como funcionam as turmas</span><h2>Tem turma<br><span class="it">no teu horário.</span></h2></div>
+      <p class="intro">O Curso de Teatro é dividido em níveis etários. Tem turma pra todas as idades nos mesmos horários, só que em salas diferentes.</p>
+    </div>
+    <div class="turmas-tipos">
+      <div class="tipo revela"><span class="rotulo">Turmas infantis</span><h3>Teatro Infantil</h3><p>Aos sábados, com as crianças separadas por faixa etária.</p>
+        <ul class="niveis"><li><small>Nível I</small><b>4 a 7 anos</b></li><li><small>Nível II</small><b>8 a 11 anos</b></li><li><small>Nível III</small><b>12 a 14 anos</b></li></ul>
+        <p class="quando">Sábados · 08h às 10h</p></div>
+      <div class="tipo revela" style="--d:.12s"><span class="rotulo">Jovens e adultos</span><h3>Sistema modular</h3><p>A partir dos 15 anos, os alunos entram no sistema modular, divididos por idade.</p>
+        <ul class="niveis"><li><small>Jovens e adultos</small><b>15 a 35 anos</b></li><li><small>Adultos</small><b>36 a 45 anos</b></li><li><small>Adultos</small><b>46 a 65 anos</b></li></ul>
+        <p class="quando">Sáb, ter, qua e qui · manhã, tarde e noite</p></div>
+    </div>
+    <div class="horarios">
+      <div class="tabela-bloco revela">
+        <table class="tabela">
+          <caption>Turmas de jovens e adultos</caption>
+          <thead><tr><th scope="col">Turma</th><th scope="col">Sábados</th><th scope="col">Terças</th><th scope="col">Quartas</th><th scope="col">Quintas</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Turma 1</th><td>09h às 11h</td><td>09h às 11h</td><td>09h às 11h</td><td>09h às 11h</td></tr>
+            <tr><th scope="row">Turma 2</th><td>11h às 13h</td><td>11h às 13h</td><td>11h às 13h</td><td>11h às 13h</td></tr>
+            <tr><th scope="row">Turma 3</th><td>13h às 15h</td><td>13h às 15h</td><td>13h às 15h</td><td>13h às 15h</td></tr>
+            <tr><th scope="row">Turma 4</th><td>15h às 17h</td><td>15h às 17h</td><td>15h às 17h</td><td>15h às 17h</td></tr>
+            <tr><th scope="row">Turma 5</th><td>—</td><td>17h às 19h</td><td>17h às 19h</td><td>17h às 19h</td></tr>
+            <tr><th scope="row">Turma 6</th><td>—</td><td>19:30h às 21:30h</td><td>19:30h às 21:30h</td><td>19:30h às 21:30h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tabelas-lado">
+        <div class="tabela-bloco revela" style="--d:.1s">
+          <table class="tabela"><caption>Canto (jovens e adultos)</caption></table>
+          <ul class="horarios-mini"><li><b>Terça</b><span>19:30h às 20:30h</span></li><li><b>Sábado</b><span>13:00h às 14:00h</span></li><li><b>Particular</b><span>duas aulas por semana, em dias combinados</span></li></ul>
+        </div>
+        <div class="tabela-bloco revela" style="--d:.2s">
+          <table class="tabela"><caption>Turmas infantis</caption></table>
+          <ul class="horarios-mini"><li><b>Sábados · Turma 1</b><span>08h às 10h</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 MATRÍCULA -->
+<section class="sec escuro escuro2 com-lado" id="matricula">
+  <span class="lado" aria-hidden="true"><b>09</b> Matrícula</span>
+  <div class="wrap">
+    <div class="cab revela">
+      <div><span class="rotulo">Matrícula</span><h2>Tua inscrição<br><span class="it">em 4 passos.</span></h2></div>
+      <p class="intro">A matrícula para as aulas artísticas Ensaio pode ser realizada por cartão ou boleto, via PagSeguro, ou via chave Pix. O Pix do CCE é o e-mail centroculturalensaio&#64;gmail.com.</p>
+    </div>
+    <ol class="passos revela">
+      <li class="passo"><span class="bola">01</span><h3>Escolha a turma</h3><p>Veja os <a href="#turmas">horários</a> e o nível etário e escolha o dia e o horário.</p></li>
+      <li class="passo"><span class="bola">02</span><h3>Efetue o pagamento</h3><p>Por cartão ou boleto (PagSeguro) ou pela chave Pix (e-mail do CCE).</p></li>
+      <li class="passo"><span class="bola">03</span><h3>Envie o comprovante por e-mail</h3><p>Para centroculturalensaio&#64;gmail.com, junto com os dados do aluno.</p></li>
+      <li class="passo"><span class="bola">04</span><h3>Receba as orientações</h3><p>Após a confirmação do pagamento, retornamos por e-mail com as orientações para o primeiro dia de aula.</p></li>
+    </ol>
+    <div class="planos-linha revela">
+      <div class="plano-i"><small>Promoção · Teatro online</small><b>R$ 450,00</b><span>Módulo 01 do Teatro EAD, taxa única, sem acréscimos (de R$ 1.500,00)</span><a href="https://pag.ae/7XJia8_cP" target="_blank" rel="noopener" data-pg="Teatro EAD (online)">Quero a promoção</a></div>
+      <div class="plano-i"><small>Plano Plus · 12 meses</small><b>R$ 190,00</b><span>por mês · 24% de desconto · débito automático no cartão · sem taxa de matrícula</span><a href="https://pag.ae/81LzD27HP" target="_blank" rel="noopener" data-pg="Plano Plus · 12 meses">Matricule-se já</a></div>
+      <div class="plano-i"><small>Plano Light · 6 meses</small><b>R$ 230,00</b><span>por mês · 8% de desconto · débito automático no cartão · sem taxa de matrícula</span><a href="https://pag.ae/81LzFcbut" target="_blank" rel="noopener" data-pg="Plano Light · 6 meses">Matricule-se já</a></div>
+      <div class="plano-i"><small>Plano Padrão</small><b>R$ 250,00</b><span>por mês · cartão ou Pix · sem taxa de matrícula</span><a href="https://pag.ae/7-kyKBXzt" target="_blank" rel="noopener" data-pg="Plano Padrão · mensal">Matricule-se</a></div>
+      <div class="plano-i"><small>Curso Livre de Teatro 2026</small><b>R$ 150,00</b><span>por mês · curso de 12 meses · 600 horas · 20 vagas</span><a href="https://pag.ae/7-BVeMLM6" target="_blank" rel="noopener" data-pg="Curso Livre de Teatro 2026">Matricule-se já</a></div>
+    </div>
+    <div class="matricula-base">
+      <div class="dados revela">
+        <h3>Dados do aluno · envie junto com o comprovante</h3>
+        <ul><li>Nome completo</li><li>Turma/curso (dia e horário)</li><li>Idade</li><li>Nome do responsável</li><li>Endereço completo</li><li>Telefone com DDD</li></ul>
+        <p class="aviso"><strong>Importante:</strong> não envie os dados ou comprovantes pelo WhatsApp.</p>
+      </div>
+      <div class="matricula-cta revela" style="--d:.12s">
+        <p>Bora subir no palco?</p>
+        <div class="acoes">
+          <a class="btn btn-creme magnetico" href="#matricula" data-planos>Escolher meu plano <svg aria-hidden="true"><use href="#seta"/></svg></a>
+          <a class="btn btn-linha magnetico" style="border-color:rgba(255,255,255,.6);color:#fff" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20para%20me%20matricular." target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="sec claro papel com-lado" id="duvidas">
+  <span class="lado" aria-hidden="true"><b>10</b> Dúvidas</span>
+  <div class="wrap faq-grid">
+    <div class="cab-lado revela">
+      <span class="rotulo">Perguntas frequentes</span>
+      <h2>Dúvidas antes de <span class="it">se matricular?</span></h2>
+      <p>Se ficar alguma, chama a gente no WhatsApp.</p>
+      <div class="acoes"><a class="btn btn-escuro magnetico" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Centro%20Cultural%20Ensaio." target="_blank" rel="noopener">Tirar dúvida <svg aria-hidden="true"><use href="#seta"/></svg></a></div>
+    </div>
+    <div class="faq revela" style="--d:.1s">
+      <details open><summary>Nunca fiz teatro. Posso começar?<i aria-hidden="true"></i></summary><div><p>Pode, sim. O curso tem turmas para iniciantes e para atores com experiência. Nos primeiros seis meses, as Aulas Livres trabalham expressão corporal e vocal, prontidão, desinibição, jogos de improviso e introdução à interpretação.</p></div></details>
+      <details><summary>E se eu quiser seguir carreira artística?<i aria-hidden="true"></i></summary><div><p>Depois do primeiro semestre, você pode seguir para os módulos avançados. A certificação do Curso de Teatro Ensaio está de acordo com as exigências do SATED para o encaminhamento ao registro na DRT.</p></div></details>
+      <details><summary>A partir de que idade posso estudar?<i aria-hidden="true"></i></summary><div><p>A partir de 4 anos. O Teatro Infantil tem três níveis: 4 a 7 anos, 8 a 11 anos e 12 a 14 anos. A partir dos 15 anos, os alunos entram no sistema modular, em turmas de 15 a 35, 36 a 45 e 46 a 65 anos.</p></div></details>
+      <details><summary>Quais são os dias e horários das turmas?<i aria-hidden="true"></i></summary><div><p>As turmas de jovens e adultos acontecem aos sábados, terças, quartas e quintas, em horários da manhã, tarde e noite. A turma infantil é aos sábados. Veja a <a href="#turmas">tabela completa de horários</a>.</p></div></details>
+      <details><summary>Como faço a matrícula e o pagamento?<i aria-hidden="true"></i></summary><div><p>A matrícula pode ser paga por cartão ou boleto, via PagSeguro, ou pela chave Pix (o e-mail do CCE). Depois do pagamento, envie o comprovante e os dados do aluno por e-mail para <a href="mailto:centroculturalensaio@gmail.com">centroculturalensaio&#64;gmail.com</a>. Veja o <a href="#matricula">passo a passo da inscrição</a>.</p></div></details>
+      <details><summary>Tem aula online?<i aria-hidden="true"></i></summary><div><p>Sim. As Aulas de Teatro EAD levam a mesma dinâmica do presencial para o online, com vídeos interativos, aulas gravadas e ao vivo, apostilas e certificado.</p></div></details>
+      <details><summary>Onde fica o CCE?<i aria-hidden="true"></i></summary><div><p>Na Avenida Leovigildo Filgueiras, número 58, no Garcia, em Salvador/BA. <a href="#contato">Veja o mapa e os contatos</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CONTATO -->
+<section class="sec claro papel com-lado" id="contato" style="border-top:1px solid rgba(31,31,33,.12)">
+  <span class="lado" aria-hidden="true"><b>11</b> Contato</span>
+  <div class="wrap">
+    <div class="contato-grid">
+      <div class="contato-esq revela">
+        <span class="rotulo">Contato</span>
+        <h2>Vem nos visitar<br><span class="it">no Garcia.</span></h2>
+        <figure class="rasgada" style="max-width:520px;margin-left:-14px">
+          <div class="papel-foto"><div class="janela" style="aspect-ratio:16/10"><img src="assets/palco-mostra.jpg" alt="Palco com elenco em apresentação" loading="lazy" data-parallax="0.05"></div>
+          <figcaption><span>Mostra artística · CCE</span><span>Garcia · Salvador</span></figcaption></div>
+        </figure>
+        <ul class="contato-lista">
+          <li><span>Endereço</span>Avenida Leovigildo Filgueiras, número 58 – Garcia – Salvador/Bahia</li>
+          <li><span>Telefones</span><a href="tel:+557130187122">(71) 3018-7122</a> · <a href="tel:+557133283628">(71) 3328-3628</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/5571997167872" target="_blank" rel="noopener">(71) 99716-7872</a></li>
+          <li><span>E-mail</span><a href="mailto:centroculturalensaio@gmail.com">centroculturalensaio&#64;gmail.com</a></li>
+          <li><span>Funcionamento</span>Terça a sexta, 14h às 20h · Sábados, 08h às 13h · Fechado às segundas</li>
+          <li><span>Redes</span><a href="https://www.instagram.com/centroculturalensaio" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/CENTROCULTURALENSAIO/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/@centroculturalensaio_cce" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+      <div class="cartao-form revela" style="--d:.12s">
+        <h3>Bora conversar?</h3>
+        <p>Preenche aqui que a conversa continua no WhatsApp do CCE.</p>
+        <form class="form" id="form-contato">
+          <div class="campo"><label for="f-nome">Teu nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+          <div class="campo"><label for="f-curso">Interesse</label>
+            <select id="f-curso" name="curso"><option>Curso de Teatro</option><option>Teatro Infantil</option><option>Teatro EAD (online)</option><option>Aulas de Canto</option><option>Oficina de Férias</option><option>Bolsa de Estudos</option><option>Locação de salas</option></select></div>
+          <div class="campo"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="msg" placeholder="Quero saber sobre horários..."></textarea></div>
+          <button class="btn btn-coral magnetico" type="submit">Enviar mensagem <svg aria-hidden="true"><use href="#seta"/></svg></button>
+        </form>
+        <p class="form-nota">Comprovantes e dados de matrícula devem ser enviados por e-mail, não pelo WhatsApp.</p>
+      </div>
+    </div>
+    <div class="mapa revela">
+      <iframe title="Mapa: Centro Cultural Ensaio, Av. Leovigildo Filgueiras, 58, Garcia, Salvador" data-src="https://www.openstreetmap.org/export/embed.html?bbox=-38.5225%2C-12.9978%2C-38.5065%2C-12.9900&amp;layer=mapnik&amp;marker=-12.9938522%2C-38.5144821" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="btn btn-escuro btn-p mapa-link" href="https://www.google.com/maps/search/?api=1&query=Centro+Cultural+Ensaio+Av.+Leovigildo+Filgueiras+58+Garcia+Salvador" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-in">
+    <a class="selo-gira" href="#inicio" aria-label="Voltar ao topo">
+      <svg viewBox="0 0 136 136" aria-hidden="true"><defs><path id="circulo-selo" d="M68,68 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#circulo-selo">Centro Cultural Ensaio · Garcia · Salvador ·</textPath></text></svg>
+      <b>desde<small>2009</small></b>
+    </a>
+    <div>
+      <img class="logo" src="assets/logo-cce.png" alt="Centro Cultural Ensaio" width="440" height="158" loading="lazy">
+      <p>Escola de teatro e espaço cultural no Garcia, Salvador-BA. Formação de artistas e de plateia desde 2009.</p>
+    </div>
+    <div><h4>Navegação</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#cursos">Cursos</a></li><li><a href="#modulos">Módulos</a></li><li><a href="#turmas">Turmas</a></li><li><a href="#espetaculos">Próximos espetáculos</a></li></ul></div>
+    <div><h4>O CCE</h4><ul><li><a href="#espaco">O espaço</a></li><li><a href="#nomes">Grandes nomes do teatro</a></li><li><a href="#professores">Professores</a></li><li><a href="#locacao">Locação de salas</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li>Av. Leovigildo Filgueiras, 58 – Garcia – Salvador/BA</li><li><a href="https://wa.me/5571997167872" target="_blank" rel="noopener">WhatsApp (71) 99716-7872</a></li><li><span class="tel">(71) 3018-7122</span> · <span class="tel">(71) 3328-3628</span></li><li><a href="https://www.instagram.com/centroculturalensaio" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@centroculturalensaio_cce" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+  </div>
+  <div class="wrap rodape-fim"><span>© <span id="ano">2026</span> Centro Cultural Ensaio</span><span>Proposta J · para aprovação · nada foi publicado</span></div>
+</footer>
+
+<a class="zap" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Centro%20Cultural%20Ensaio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.4L4 29l7.9-1.8c1.8 1 3.9 1.5 6.1 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.7 1.1 1.1-4.5-.3-.4a9.6 9.6 0 0 1-1.6-5.3c0-5.4 4.5-9.8 10-9.8s10 4.4 10 9.8-4.3 10.8-9.8 10.8zm5.5-7.3c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5s.1-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.3-.3-.6-.4z"/></svg></a>
+<div class="barra-mobile" aria-label="Ações rápidas">
+  <a class="btn btn-coral" href="#matricula">Faça sua matrícula</a>
+  <a class="btn btn-linha" href="https://wa.me/5571997167872?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Centro%20Cultural%20Ensaio." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vídeo do Centro Cultural Ensaio" hidden>
+  <div class="lb-in">
+    <button class="lb-fechar" type="button" aria-label="Fechar vídeo">×</button>
+    <div class="video" id="lb-video"></div>
+    <p class="lb-leg">Curso de Teatro Ensaio em Salvador · Centro Cultural Ensaio</p>
+  </div>
+</div>
+
+
+<div class="modal" id="modal-matricula" role="dialog" aria-modal="true" aria-labelledby="mm-titulo" hidden>
+  <div class="modal-caixa mm">
+    <button class="modal-fechar" type="button" aria-label="Fechar aviso">×</button>
+    <span class="rotulo">Matrícula · PagSeguro</span>
+    <h3 id="mm-titulo">Pagamento aberto em outra aba.<br><span class="it">Falta só um passo.</span></h3>
+    <p class="mm-plano">Você está se matriculando em: <b id="mm-curso">Curso de Teatro</b></p>
+    <p>Depois de pagar, manda pra gente <strong>seus dados e o comprovante por e-mail</strong>. É assim que a gente completa teu cadastro e te envia as orientações do primeiro dia de aula.</p>
+    <ul class="mm-dados">
+      <li>Nome completo</li><li>Turma/curso e horário</li><li>Idade</li><li>Responsável (se for menor)</li><li>Telefone com DDD</li><li>E-mail</li><li>Comprovante de pagamento</li>
+    </ul>
+    <div class="mm-acoes">
+      <a class="btn btn-coral" id="mm-email" href="mailto:centroculturalensaio@gmail.com">Enviar meu comprovante <svg aria-hidden="true"><use href="#seta"/></svg></a>
+      <button class="btn btn-linha-esc" type="button" id="mm-copiar">Copiar e-mail</button>
+    </div>
+    <p class="mm-end">centroculturalensaio&#64;gmail.com <span id="mm-copiado" role="status" aria-live="polite"></span></p>
+    <p class="mm-zap"><a id="mm-whats" href="https://wa.me/5571997167872" target="_blank" rel="noopener">Prefiro mandar no WhatsApp</a> <small>O CCE pede que dados e comprovantes sejam enviados por e-mail.</small></p>
+    <p class="mm-reabrir">A aba do pagamento não abriu? <a id="mm-link" href="#" target="_blank" rel="noopener">Abrir o pagamento</a></p>
+  </div>
+</div>
+
+<div class="modal modal-nome" id="modal-nome" role="dialog" aria-modal="true" aria-labelledby="mn-nome" hidden>
+  <div class="modal-caixa mn">
+    <button class="modal-fechar" type="button" aria-label="Fechar biografia">×</button>
+    <figure class="mn-foto"><img id="mn-img" src="" alt=""><figcaption>Wikimedia Commons</figcaption></figure>
+    <div class="mn-txt">
+      <span class="rotulo" id="mn-papel"></span>
+      <h3 id="mn-nome"></h3>
+      <p class="mn-datas" id="mn-datas"></p>
+      <div class="mn-bio" id="mn-bio"></div>
+      <h4>Principais trabalhos</h4>
+      <ul class="mn-obras" id="mn-obras"></ul>
+      <h4>Links e referências</h4>
+      <ul class="mn-links" id="mn-links"></ul>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="dados-nomes">{"fernanda": {"nome": "Fernanda Montenegro", "papel": "Atriz e escritora", "datas": "Rio de Janeiro, 1929", "img": "fernanda-pb.jpg", "bio": ["Arlette Pinheiro Esteves da Silva, conhecida como Fernanda Montenegro, nasceu no Rio de Janeiro em 1929. Atriz e escritora, é frequentemente chamada de “grande dama da dramaturgia brasileira”, com uma trajetória longa no teatro, no cinema e na televisão.", "Foi a primeira atriz contratada pela TV Tupi, em 1951, onde estrelou dezenas de teleteatros, e estreou em telenovelas em 1954 como protagonista de “A Muralha”. Desde 1981 trabalha na TV Globo.", "Foi indicada ao Oscar de melhor atriz por “Central do Brasil” (1998), a primeira brasileira indicada nessa categoria, e ganhou o Emmy Internacional de melhor atriz por “Doce de Mãe” (2013)."], "obras": ["Central do Brasil (1998)", "Doce de Mãe (2013)", "A Muralha (1954)", "Guerra dos Sexos (TV)"], "wiki": "https://pt.wikipedia.org/wiki/Fernanda_Montenegro"}, "autran": {"nome": "Paulo Autran", "papel": "Ator de teatro, cinema e televisão", "datas": "Rio de Janeiro, 1922 — São Paulo, 2007", "img": "autran-pb.jpg", "bio": ["Paulo Paquet Autran nasceu no Rio de Janeiro em 1922 e morreu em São Paulo em 2007. Foi um dos grandes atores brasileiros do século XX, com carreira no teatro, no cinema e na televisão.", "Na televisão, destacou-se em “Guerra dos Sexos”, contracenando com Fernanda Montenegro, e em “Pai Herói”, como o vilão Bruno Baldaraci. No cinema, estreou em 1952 com “Appassionata” e foi eleito melhor ator no Festival de Brasília em 1987 por “O País dos Tenentes”."], "obras": ["Guerra dos Sexos (TV)", "Pai Herói (TV)", "O País dos Tenentes (1987)", "Appassionata (1952)"], "wiki": "https://pt.wikipedia.org/wiki/Paulo_Autran"}, "cacilda": {"nome": "Cacilda Becker", "papel": "Atriz", "datas": "Pirassununga, 1921 — São Paulo, 1969", "img": "cacilda-pb.jpg", "bio": ["Cacilda Becker Iaconis nasceu em Pirassununga, em 1921, e morreu em São Paulo, em 1969. É lembrada como uma das maiores e mais premiadas atrizes do teatro brasileiro.", "Foi grande incentivadora das obras tipicamente brasileiras. Avessa à televisão, fez apenas uma novela, “Ciúme” (1966), na TV Tupi."], "obras": ["Ciúme (telenovela, 1966)"], "wiki": "https://pt.wikipedia.org/wiki/Cacilda_Becker"}, "procopio": {"nome": "Procópio Ferreira", "papel": "Ator, diretor e dramaturgo", "datas": "Rio de Janeiro, 1898 — Rio de Janeiro, 1979", "img": "procopio-pb.jpg", "bio": ["João Procópio Ferreira nasceu e morreu no Rio de Janeiro (1898–1979). Ator, diretor de teatro e dramaturgo, é considerado um dos maiores atores brasileiros do século XX.", "Em 62 anos de carreira, interpretou mais de 500 personagens em mais de 450 peças, sempre com fama de envolver a plateia e atrair grande público. Era pai da apresentadora e atriz Bibi Ferreira."], "obras": ["Mais de 450 peças em 62 anos de carreira"], "wiki": "https://pt.wikipedia.org/wiki/Proc%C3%B3pio_Ferreira"}, "dercy": {"nome": "Dercy Gonçalves", "papel": "Atriz, humorista e cantora", "datas": "Santa Maria Madalena, 1907 — Rio de Janeiro, 2008", "img": "dercy-pb.jpg", "bio": ["Dolores Costa Bastos, a Dercy Gonçalves, nasceu em Santa Maria Madalena (RJ) em 1907 e morreu no Rio de Janeiro em 2008. Começou nos espetáculos circenses e virou uma das maiores estrelas do teatro de revista nos anos 1930 e do cinema brasileiro a partir dos anos 1940.", "Ficou célebre pelas entrevistas irreverentes e pelo humor, e foi uma das grandes expoentes do teatro de improviso no Brasil. O Guinness Book a reconheceu como a atriz com a carreira mais longa da história, com 86 anos."], "obras": ["Teatro de revista", "Cinema brasileiro a partir dos anos 1940"], "wiki": "https://pt.wikipedia.org/wiki/Dercy_Gon%C3%A7alves"}, "zecelso": {"nome": "Zé Celso Martinez Corrêa", "papel": "Diretor, ator e dramaturgo", "datas": "Araraquara, 1937 — São Paulo, 2023", "img": "zecelso-pb.jpg", "bio": ["José Celso Martinez Corrêa, o Zé Celso, nasceu em Araraquara em 1937 e morreu em São Paulo em 2023. Diretor, ator, dramaturgo e encenador, é figura central do teatro experimental brasileiro e do Teatro Oficina.", "Trabalhou com nomes como Augusto Boal, Fernanda Montenegro, Chico Buarque, Nelson Rodrigues e Bertolt Brecht, construindo um dos percursos mais originais dos palcos brasileiros."], "obras": ["Teatro Oficina", "Montagens de Shakespeare, Nelson Rodrigues e Brecht"], "wiki": "https://pt.wikipedia.org/wiki/Jos%C3%A9_Celso_Martinez_Corr%C3%AAa"}, "antunes": {"nome": "Antunes Filho", "papel": "Diretor de teatro", "datas": "São Paulo, 1929 — São Paulo, 2019", "img": "antunes-pb.jpg", "bio": ["José Alves Antunes Filho nasceu e morreu em São Paulo (1929–2019). Diretor, é considerado um dos principais encenadores do país e fez parte da primeira geração de encenadores brasileiros, ao lado de Flávio Rangel, Augusto Boal e Zé Celso.", "Começou como assistente de direção no Teatro Brasileiro de Comédia em 1952. Sua montagem de “Macunaíma” (1978) virou referência e marcou a renovação estética do teatro brasileiro. Criou o Centro de Pesquisa Teatral (CPT), onde formou gerações de atores."], "obras": ["Macunaíma (1978)", "Centro de Pesquisa Teatral (CPT)"], "wiki": "https://pt.wikipedia.org/wiki/Antunes_Filho"}, "boal": {"nome": "Augusto Boal", "papel": "Diretor, dramaturgo e ensaísta", "datas": "Rio de Janeiro, 1931 — Rio de Janeiro, 2009", "img": "boal-pb.jpg", "bio": ["Augusto Pinto Boal nasceu e morreu no Rio de Janeiro (1931–2009). Diretor, dramaturgo e ensaísta, é uma das grandes figuras do teatro contemporâneo internacional.", "Criou o Teatro do Oprimido, que une teatro e ação social e se espalhou pelo mundo, usado também na educação, na saúde mental e no sistema prisional. Atuou no Teatro de Arena de São Paulo entre 1956 e 1970, publicou 22 livros traduzidos em mais de vinte línguas e foi vereador do Rio de Janeiro de 1993 a 1997."], "obras": ["Teatro do Oprimido", "Jogos para Atores e Não-Atores", "Teatro de Arena de São Paulo"], "wiki": "https://pt.wikipedia.org/wiki/Augusto_Boal"}, "nelson": {"nome": "Nelson Rodrigues", "papel": "Dramaturgo, jornalista e cronista", "datas": "Recife, 1912 — Rio de Janeiro, 1980", "img": "nelson-pb.jpg", "bio": ["Nelson Falcão Rodrigues nasceu no Recife em 1912 e morreu no Rio de Janeiro em 1980. Escritor, jornalista e dramaturgo, é tido como um dos principais autores da dramaturgia brasileira.", "O sucesso veio com “Vestido de Noiva” (1943), que renovou a cena brasileira. Suas peças foram tachadas na época de “imorais”, e ele acabou reconhecido como o maior dramaturgo brasileiro do século XX. “O Beijo no Asfalto”, de sua autoria, é montado pelo CCE."], "obras": ["Vestido de Noiva (1943)", "O Beijo no Asfalto", "A Mulher sem Pecado (1941)"], "wiki": "https://pt.wikipedia.org/wiki/Nelson_Rodrigues"}, "suassuna": {"nome": "Ariano Suassuna", "papel": "Escritor e dramaturgo", "datas": "João Pessoa, 1927 — Recife, 2014", "img": "suassuna-pb.jpg", "bio": ["Ariano Vilar Suassuna nasceu em João Pessoa em 1927 e morreu no Recife em 2014. Escritor, dramaturgo, professor e artista plástico, foi um grande defensor da cultura nordestina e idealizador do Movimento Armorial.", "É autor de “Auto da Compadecida” (1955) e de “Romance d’A Pedra do Reino” (1971). Em 2012 foi indicado como representante do Brasil na disputa pelo Nobel de Literatura. O “Auto da Compadecida” é montado pelo CCE."], "obras": ["Auto da Compadecida (1955)", "Romance d’A Pedra do Reino (1971)", "Movimento Armorial"], "wiki": "https://pt.wikipedia.org/wiki/Ariano_Suassuna"}, "marilia": {"nome": "Marília Pêra", "papel": "Atriz, cantora e diretora teatral", "datas": "Rio de Janeiro, 1943 — Rio de Janeiro, 2015", "img": "marilia-pb.jpg", "bio": ["Marília Soares Pêra nasceu e morreu no Rio de Janeiro (1943–2015). Atriz, cantora e diretora teatral.", "Ao longo da carreira conquistou cerca de 80 prêmios, atuando em 49 peças, 29 novelas e mais de 20 filmes."], "obras": ["49 peças, 29 novelas e mais de 20 filmes"], "wiki": "https://pt.wikipedia.org/wiki/Mar%C3%ADlia_P%C3%AAra"}, "lazaro": {"nome": "Lázaro Ramos", "papel": "Ator, diretor e escritor", "datas": "Salvador, 1978", "img": "lazaro-pb.jpg", "bio": ["Luís Lázaro Sacramento de Araújo Ramos nasceu em Salvador em 1978. Ator, diretor e escritor, começou a carreira em 1994 no Bando de Teatro Olodum, ainda adolescente.", "Ganhou projeção com a montagem “A Máquina” (2000) e foi aclamado em “Madame Satã” (2002), pelo qual recebeu prêmios de melhor ator. Depois vieram filmes como “Cidade Baixa”, “Ó Paí, Ó” e “O Beijo no Asfalto” (2018)."], "obras": ["Bando de Teatro Olodum", "A Máquina (2000)", "Madame Satã (2002)", "Ó Paí, Ó (2007)"], "wiki": "https://pt.wikipedia.org/wiki/L%C3%A1zaro_Ramos"}}</script>
+
+<script>
+(function(){
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var topo = document.getElementById('topo');
+  var hamb = document.querySelector('.hamb');
+  var menu = document.getElementById('menu');
+  var hero = document.querySelector('.hero');
+
+  function pronto(){ document.body.classList.add('carregado'); }
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function(){ requestAnimationFrame(pronto); }); }
+  setTimeout(pronto, 1400);
+
+  // mapa só carrega quando chega perto
+  var mapa = document.querySelector('.mapa iframe');
+  if(mapa && mapa.dataset.src){
+    if('IntersectionObserver' in window){
+      var mo = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ mapa.src = mapa.dataset.src; mo.disconnect(); } }, {rootMargin:'400px'});
+      mo.observe(mapa);
+    } else { mapa.src = mapa.dataset.src; }
+  }
+
+  var ticking = false;
+  function onScroll(){
+    topo.classList.toggle('rolou', window.scrollY > 24);
+    if(!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; parallax(); linhaTempo(); checarPassados(); }); }
+  }
+
+  function fechar(){ menu.classList.remove('aberto'); hamb.setAttribute('aria-expanded','false'); hamb.setAttribute('aria-label','Abrir menu'); document.body.style.overflow=''; }
+  hamb.addEventListener('click', function(){
+    var aberto = menu.classList.toggle('aberto');
+    hamb.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    hamb.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    document.body.style.overflow = aberto && window.innerWidth <= 960 ? 'hidden' : '';
+  });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) fechar(); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 960) fechar(); });
+
+  // spotlight no hero
+  if(hero && fino && !reduz){
+    var spot = hero.querySelector('.hero-spot');
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect();
+      spot.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+      spot.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+      hero.classList.add('spot-on');
+    });
+    hero.addEventListener('pointerleave', function(){ hero.classList.remove('spot-on'); });
+  }
+
+  // botões magnéticos e tilt
+  if(fino && !reduz){
+    document.querySelectorAll('.magnetico').forEach(function(b){
+      b.addEventListener('pointermove', function(e){
+        var r = b.getBoundingClientRect();
+        b.style.setProperty('--mx', ((e.clientX - r.left - r.width/2) * .2).toFixed(1) + 'px');
+        b.style.setProperty('--my', ((e.clientY - r.top - r.height/2) * .28).toFixed(1) + 'px');
+      });
+      b.addEventListener('pointerleave', function(){ b.style.setProperty('--mx','0px'); b.style.setProperty('--my','0px'); });
+    });
+    document.querySelectorAll('.tilt .foto-q').forEach(function(c){
+      c.addEventListener('pointermove', function(e){
+        var r = c.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = 'perspective(900px) rotateX(' + (-py*7).toFixed(2) + 'deg) rotateY(' + (px*8).toFixed(2) + 'deg) translateY(-6px)';
+      });
+      c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
+    });
+  }
+
+  // parallax
+  var pars = [].slice.call(document.querySelectorAll('[data-parallax]'));
+  var bg = document.querySelector('[data-parallax-bg]');
+  function parallax(){
+    if(reduz) return;
+    var vh = window.innerHeight;
+    pars.forEach(function(img){
+      var r = img.parentElement.getBoundingClientRect();
+      if(r.bottom < -100 || r.top > vh + 100) return;
+      var f = parseFloat(img.dataset.parallax) || .06;
+      img.style.transform = 'translate3d(0,' + (-(r.top + r.height/2 - vh/2) * f).toFixed(1) + 'px,0) scale(1.12)';
+    });
+    if(bg && window.scrollY < vh * 1.2){ bg.style.transform = 'translate3d(0,' + (window.scrollY * .18).toFixed(1) + 'px,0)'; }
+  }
+
+  // linha do tempo dos módulos desenhando no scroll
+  var tempo = document.getElementById('tempo');
+  function linhaTempo(){
+    if(!tempo || reduz) return;
+    var r = tempo.getBoundingClientRect(), vh = window.innerHeight;
+    var p = (vh * .85 - r.top) / (vh * .5);
+    p = Math.max(0, Math.min(1, p));
+    tempo.querySelector('.tempo-linha').style.setProperty('--prog', p.toFixed(3));
+  }
+
+  // contadores
+  function contar(el){
+    var alvo = parseInt(el.dataset.conta, 10);
+    if(isNaN(alvo)) return;
+    if(reduz){ el.textContent = alvo; return; }
+    var inicio = null, dur = alvo > 100 ? 2000 : 1500, de = alvo > 100 ? alvo - 60 : 0;
+    function passo(t){
+      if(!inicio) inicio = t;
+      var p = Math.min((t - inicio) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = p < 1 ? Math.round(de + (alvo - de) * e) : alvo;
+      if(p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+
+  var rev = null;
+  function checarPassados(){
+    document.querySelectorAll('.revela:not(.visivel)').forEach(function(el){
+      var rr = el.getBoundingClientRect();
+      if(rr.top < window.innerHeight * .94 && rr.bottom > 0){ el.classList.add('visivel'); if(rev) rev.unobserve(el); }
+    });
+  }
+  if('IntersectionObserver' in window){
+    rev = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('visivel'); rev.unobserve(en.target); } });
+    }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.revela').forEach(function(el){ rev.observe(el); });
+    var cont = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ if(en.isIntersecting){ contar(en.target); cont.unobserve(en.target); } });
+    }, {threshold:.5});
+    document.querySelectorAll('[data-conta]').forEach(function(el){ cont.observe(el); });
+    var links = [].slice.call(document.querySelectorAll('.menu a[href^="#"]'));
+    var secoes = links.map(function(l){ return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+    var obs = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ if(en.isIntersecting){ links.forEach(function(l){ l.classList.toggle('ativo', l.getAttribute('href') === '#' + en.target.id); }); } });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    secoes.forEach(function(s){ obs.observe(s); });
+    var barra = document.querySelector('.barra-mobile');
+    if(barra && hero){ new IntersectionObserver(function(e){ barra.classList.toggle('visivel', !e[0].isIntersecting); }, {threshold:0.05}).observe(hero); }
+  } else {
+    document.querySelectorAll('.revela').forEach(function(el){ el.classList.add('visivel'); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('load', function(){ checarPassados(); parallax(); linhaTempo(); });
+  setTimeout(function(){ checarPassados(); parallax(); linhaTempo(); }, 400);
+  onScroll();
+
+  // abas de cursos
+  var tabs = [].slice.call(document.querySelectorAll('.mod-btn'));
+  function selCurso(t){
+    tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+    document.querySelectorAll('.mod-det').forEach(function(d){ d.classList.toggle('ativo', d.id === t.getAttribute('aria-controls')); });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selCurso(t); });
+    t.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); selCurso(n); }
+    });
+  });
+  document.querySelectorAll('a[href^="#det-"]').forEach(function(a){ a.addEventListener('click', function(){ var t = document.querySelector('[aria-controls="' + a.getAttribute('href').slice(1) + '"]'); if(t) selCurso(t); }); });
+
+  // módulos: clique e hover
+  var mtabs = [].slice.call(document.querySelectorAll('.tempo-lista button'));
+  function selMod(t){
+    mtabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+    document.querySelectorAll('.tempo-card').forEach(function(d){ d.classList.toggle('ativo', d.id === t.getAttribute('aria-controls')); });
+  }
+  mtabs.forEach(function(t){
+    t.addEventListener('click', function(){ selMod(t); });
+    if(fino) t.addEventListener('pointerenter', function(){ selMod(t); });
+  });
+
+  // grandes nomes: toque abre bio
+  document.querySelectorAll('.nome').forEach(function(n){
+    n.addEventListener('click', function(){ n.classList.toggle('aberto'); });
+  });
+
+  // film strip: arrastar com inércia
+  var trilho = document.getElementById('filme-trilho');
+  if(trilho){
+    var baixo = false, sx = 0, sl = 0, moveu = false, vx = 0, ultX = 0, ultT = 0, raf = 0;
+    function inercia(){
+      if(Math.abs(vx) < .3){ trilho.classList.remove('arrastando'); return; }
+      trilho.scrollLeft -= vx; vx *= .94;
+      raf = requestAnimationFrame(inercia);
+    }
+    if(fino){
+      trilho.addEventListener('pointerdown', function(e){
+        baixo = true; moveu = false; sx = ultX = e.clientX; sl = trilho.scrollLeft; vx = 0;
+        cancelAnimationFrame(raf); trilho.classList.add('arrastando'); ultT = performance.now();
+      });
+      window.addEventListener('pointermove', function(e){
+        if(!baixo) return;
+        var dx = e.clientX - sx; if(Math.abs(dx) > 4) moveu = true;
+        trilho.scrollLeft = sl - dx;
+        var agora = performance.now(), dt = Math.max(1, agora - ultT);
+        vx = (e.clientX - ultX) / dt * 16; ultX = e.clientX; ultT = agora;
+      });
+      window.addEventListener('pointerup', function(){
+        if(!baixo) return; baixo = false;
+        if(reduz){ trilho.classList.remove('arrastando'); return; }
+        inercia();
+      });
+      trilho.addEventListener('click', function(e){ if(moveu){ e.preventDefault(); moveu = false; } }, true);
+      trilho.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    }
+    document.querySelectorAll('[data-filme]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var q = trilho.querySelector('.quadro');
+        var passo = q ? q.getBoundingClientRect().width + 18 : 300;
+        trilho.scrollBy({left: passo * parseInt(b.dataset.filme, 10), behavior: reduz ? 'auto' : 'smooth'});
+      });
+    });
+  }
+
+  // lightbox de vídeo
+  var lb = document.getElementById('lb'), lbv = document.getElementById('lb-video'), ultimoFoco = null;
+  function abrirLb(id){
+    ultimoFoco = document.activeElement;
+    lbv.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="Curso de Teatro Ensaio em Salvador" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    lb.hidden = false; lb.classList.add('aberto'); document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb-fechar').focus();
+  }
+  function fecharLb(){ lb.classList.remove('aberto'); lb.hidden = true; lbv.innerHTML = ''; document.body.style.overflow = ''; if(ultimoFoco) ultimoFoco.focus(); }
+  document.querySelectorAll('[data-video]').forEach(function(b){ b.addEventListener('click', function(){ abrirLb(b.dataset.video); }); });
+  if(lb){
+    lb.querySelector('.lb-fechar').addEventListener('click', fecharLb);
+    lb.addEventListener('click', function(e){ if(e.target === lb) fecharLb(); });
+  }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ fechar(); if(lb && !lb.hidden) fecharLb(); } });
+
+  // formulário -> WhatsApp
+  var form = document.getElementById('form-contato');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nome = form.nome.value.trim(), curso = form.curso.value, msg = form.msg.value.trim();
+      var texto = 'Olá! Vim pelo site do Centro Cultural Ensaio.' + (nome ? ' Meu nome é ' + nome + '.' : '') + ' Tenho interesse em: ' + curso + '.' + (msg ? ' ' + msg : '');
+      window.open('https://wa.me/5571997167872?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    });
+  }
+  var ano = document.getElementById('ano'); if(ano) ano.textContent = new Date().getFullYear();
+
+  /* ===== v5-j ===== */
+  (function(){
+    var lateral = document.getElementById('menu-lateral');
+    var fundo = document.querySelector('.menu-fundo');
+    var abrir = document.querySelector('.menu-flutuante');
+    var focoAnterior = null;
+    function trava(on){ document.documentElement.style.overflow = on ? 'hidden' : ''; }
+    function abreMenu(){
+      focoAnterior = document.activeElement;
+      fundo.hidden = false;
+      requestAnimationFrame(function(){ fundo.classList.add('aberto'); lateral.classList.add('aberto'); });
+      lateral.setAttribute('aria-hidden','false'); lateral.removeAttribute('inert');
+      abrir.setAttribute('aria-expanded','true');
+      trava(true);
+      lateral.querySelector('.ml-fechar').focus();
+    }
+    function fechaMenu(){
+      lateral.classList.remove('aberto'); fundo.classList.remove('aberto');
+      lateral.setAttribute('aria-hidden','true'); lateral.setAttribute('inert','');
+      abrir.setAttribute('aria-expanded','false');
+      trava(false);
+      setTimeout(function(){ fundo.hidden = true; }, 420);
+      if(focoAnterior) focoAnterior.focus();
+    }
+    if(lateral && abrir){
+      abrir.addEventListener('click', abreMenu);
+      lateral.querySelector('.ml-fechar').addEventListener('click', fechaMenu);
+      fundo.addEventListener('click', fechaMenu);
+      lateral.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(){ fechaMenu(); }); });
+    }
+
+    var linksLat = [].slice.call(document.querySelectorAll('.menu-lateral a[href^="#"]'));
+    var secs = linksLat.map(function(l){ return document.querySelector(l.getAttribute('href')); });
+    function marca(){
+      var y = window.scrollY + window.innerHeight * 0.35, atual = null;
+      secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top + window.scrollY <= y) atual = i; });
+      linksLat.forEach(function(l,i){ l.classList.toggle('ativo', i === atual); if(i===atual) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current'); });
+    }
+    window.addEventListener('scroll', marca, {passive:true}); marca();
+
+    /* modais genéricos */
+    var modalAberto = null, focoModal = null;
+    function abreModal(m){
+      focoModal = document.activeElement;
+      m.hidden = false;
+      requestAnimationFrame(function(){ m.classList.add('aberto'); });
+      trava(true); modalAberto = m;
+      var f = m.querySelector('.modal-fechar'); if(f) f.focus();
+    }
+    function fechaModal(){
+      if(!modalAberto) return;
+      var m = modalAberto; modalAberto = null;
+      m.classList.remove('aberto');
+      setTimeout(function(){ m.hidden = true; }, 300);
+      trava(false);
+      if(focoModal) focoModal.focus();
+    }
+    document.querySelectorAll('.modal').forEach(function(m){
+      m.addEventListener('click', function(e){ if(e.target === m || e.target.closest('.modal-fechar')) fechaModal(); });
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ if(modalAberto) fechaModal(); else if(lateral && lateral.classList.contains('aberto')) fechaMenu(); }
+    });
+
+    /* matrícula -> PagSeguro + lembrete */
+    var mm = document.getElementById('modal-matricula');
+    document.querySelectorAll('[data-pg]').forEach(function(a){
+      a.addEventListener('click', function(){
+        var plano = a.getAttribute('data-pg');
+        var href = a.getAttribute('href');
+        document.getElementById('mm-curso').textContent = plano;
+        document.getElementById('mm-link').href = href;
+        var corpo = ['Oi, equipe do CCE!','','Segue meu comprovante de pagamento da matrícula.','','Nome completo: ','Turma/curso e horário: ' + plano,'Idade: ','Nome do responsável (se menor de idade): ','Telefone com DDD: ','E-mail: ','','Anexo: comprovante de pagamento',''].join('\n');
+        document.getElementById('mm-email').href = 'mailto:centroculturalensaio@gmail.com?subject=' + encodeURIComponent('Matrícula – ' + plano) + '&body=' + encodeURIComponent(corpo);
+        document.getElementById('mm-whats').href = 'https://wa.me/5571997167872?text=' + encodeURIComponent('Olá! Fiz o pagamento da matrícula (' + plano + ') e quero enviar meus dados e o comprovante.');
+        document.getElementById('mm-copiado').textContent = '';
+        setTimeout(function(){ abreModal(mm); }, 250);
+      });
+    });
+    var copiar = document.getElementById('mm-copiar');
+    if(copiar) copiar.addEventListener('click', function(){
+      var email = 'centroculturalensaio@gmail.com';
+      var ok = function(){ document.getElementById('mm-copiado').textContent = 'E-mail copiado!'; };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(email).then(ok, fallback); } else fallback();
+      function fallback(){ var t=document.createElement('textarea'); t.value=email; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){} t.remove(); }
+    });
+
+    /* grandes nomes */
+    var dados = {};
+    try{ dados = JSON.parse(document.getElementById('dados-nomes').textContent); }catch(e){}
+    var mn = document.getElementById('modal-nome');
+    function abreNome(fig){
+      var d = dados[fig.getAttribute('data-nome')]; if(!d) return;
+      var img = document.getElementById('mn-img');
+      img.src = 'assets/nomes/' + d.img; img.alt = 'Retrato de ' + d.nome;
+      document.getElementById('mn-papel').textContent = d.papel;
+      document.getElementById('mn-nome').textContent = d.nome;
+      document.getElementById('mn-datas').textContent = d.datas;
+      document.getElementById('mn-bio').innerHTML = d.bio.map(function(p){ return '<p>' + p + '</p>'; }).join('');
+      document.getElementById('mn-obras').innerHTML = d.obras.map(function(o){ return '<li>' + o + '</li>'; }).join('');
+      var busca = 'https://enciclopedia.itaucultural.org.br/busca?q=' + encodeURIComponent(d.nome);
+      document.getElementById('mn-links').innerHTML = '<li><a href="' + d.wiki + '" target="_blank" rel="noopener">Wikipédia em português</a></li><li><a href="' + busca + '" target="_blank" rel="noopener">Enciclopédia Itaú Cultural (busca)</a></li>';
+      mn.querySelector('.mn').scrollTop = 0;
+      abreModal(mn);
+    }
+    document.querySelectorAll('.nome[data-nome]').forEach(function(fig){
+      fig.addEventListener('click', function(){ abreNome(fig); });
+      fig.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abreNome(fig); } });
+    });
+  })();
+})();
+</script>
+</body>
+</html>
