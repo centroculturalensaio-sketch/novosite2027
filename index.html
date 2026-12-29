@@ -693,9 +693,8 @@ ul,ol{margin:0;padding:0}
 .btn-linha-esc:hover{border-color:var(--tinta)}
 .mm-end{font-family:var(--mono);font-size:.78rem;margin:14px 0 6px}
 #mm-copiado{color:var(--coral-esc);margin-left:8px}
-.mm-zap{font-size:.9rem;margin:6px 0}
-.mm-zap a{color:var(--tinta);font-weight:600}
-.mm-zap small{display:block;color:var(--tinta3);font-size:.78rem;margin-top:2px}
+.mm-aviso{margin:16px 0 0;padding:12px 14px;border-radius:var(--r-p);background:rgba(224,83,61,.14);border:1px solid rgba(194,67,47,.55);color:var(--tinta);font-size:.95rem;font-weight:600;line-height:1.45}
+.mm .mm-aviso{color:var(--tinta)}
 .mm-reabrir{font-size:.82rem;margin:10px 0 0}
 
 .modal-nome .modal-caixa{width:min(980px,100%);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,3vw,40px);background:var(--grafite);color:var(--creme);padding:clamp(22px,3vw,40px)}
@@ -1415,7 +1414,7 @@ ul,ol{margin:0;padding:0}
       <button class="btn btn-linha-esc" type="button" id="mm-copiar">Copiar e-mail</button>
     </div>
     <p class="mm-end">centroculturalensaio&#64;gmail.com <span id="mm-copiado" role="status" aria-live="polite"></span></p>
-    <p class="mm-zap"><a id="mm-whats" href="https://wa.me/5571997167872" target="_blank" rel="noopener">Prefiro mandar no WhatsApp</a> <small>O CCE pede que dados e comprovantes sejam enviados por e-mail.</small></p>
+    <p class="mm-aviso" role="note">Importante: não envie dados nem comprovante pelo WhatsApp. O envio é só por e-mail.</p>
     <p class="mm-reabrir">A aba do pagamento não abriu? <a id="mm-link" href="#" target="_blank" rel="noopener">Abrir o pagamento</a></p>
   </div>
 </div>
@@ -1750,7 +1749,6 @@ ul,ol{margin:0;padding:0}
         document.getElementById('mm-link').href = href;
         var corpo = ['Oi, equipe do CCE!','','Segue meu comprovante de pagamento da matrícula.','','Nome completo: ','Turma/curso e horário: ' + plano,'Idade: ','Nome do responsável (se menor de idade): ','Telefone com DDD: ','E-mail: ','','Anexo: comprovante de pagamento',''].join('\n');
         document.getElementById('mm-email').href = 'mailto:centroculturalensaio@gmail.com?subject=' + encodeURIComponent('Matrícula – ' + plano) + '&body=' + encodeURIComponent(corpo);
-        document.getElementById('mm-whats').href = 'https://wa.me/5571997167872?text=' + encodeURIComponent('Olá! Fiz o pagamento da matrícula (' + plano + ') e quero enviar meus dados e o comprovante.');
         document.getElementById('mm-copiado').textContent = '';
         setTimeout(function(){ abreModal(mm); }, 250);
       });
