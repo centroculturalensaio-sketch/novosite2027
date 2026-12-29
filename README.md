@@ -30,8 +30,9 @@ Os textos visíveis estão no HTML, entre as tags. Procure a seção pelo títul
 
 Os botões de matrícula apontam para links curtos do PagSeguro (`https://pag.ae/...`). Procure em `index.html` por:
 
-- `pag.ae` — links de pagamento da matrícula (promoção, Curso de Teatro, Infantil, EAD, planos e Curso Livre)
+- `pag.ae` — links de pagamento da matrícula (promoção, Curso de Teatro, Infantil, EAD, planos e Curso Livre) e da camisa oficial do CCE
 - `data-pg` — nome do plano que aparece no lembrete depois do clique; atualize junto com o link
+- `data-compra` — item da loja (hoje, a camisa oficial); o lembrete pede nome, tamanho, telefone e comprovante por e-mail
 - `sympla.com.br` e `bileto.sympla.com.br` — ingressos e página do produtor no Sympla
 
 Troque só a URL (e o `data-pg`, se o nome do plano mudar). Não remova `target="_blank"` nem `rel="noopener"`.

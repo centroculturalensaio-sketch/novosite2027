@@ -425,6 +425,9 @@ ul,ol{margin:0;padding:0}
 .plano-i b{font-family:var(--serif);font-weight:420;font-size:1.9rem}
 .plano-i span{font-size:.88rem;color:var(--txt)}
 .plano-i a{font-size:.88rem;font-weight:600;color:var(--coral-claro);margin-top:4px}
+.camisa-card{margin-top:clamp(28px,3.5vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 28px;padding:clamp(22px,2.6vw,34px);border:1px solid var(--linha);border-radius:var(--r-g);background:var(--sup)}
+.camisa-card h3{font-family:var(--serif);font-weight:420;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05;margin:10px 0 8px}
+.camisa-card p{color:var(--txt);max-width:42ch;font-size:.98rem}
 
 /* CONTATO creme */
 .contato-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,60px);align-items:center}
@@ -1286,6 +1289,14 @@ ul,ol{margin:0;padding:0}
       <div class="plano-i"><small>Plano Padrão</small><b>R$ 250,00</b><span>por mês · cartão ou Pix · sem taxa de matrícula</span><a href="https://pag.ae/7-kyKBXzt" target="_blank" rel="noopener" data-pg="Plano Padrão · mensal">Matricule-se</a></div>
       <div class="plano-i"><small>Curso Livre de Teatro 2026</small><b>R$ 150,00</b><span>por mês · curso de 12 meses · 600 horas · 20 vagas</span><a href="https://pag.ae/7-BVeMLM6" target="_blank" rel="noopener" data-pg="Curso Livre de Teatro 2026">Matricule-se já</a></div>
     </div>
+    <div class="camisa-card revela">
+      <div>
+        <span class="rotulo">Loja CCE</span>
+        <h3>Camisa oficial do CCE</h3>
+        <p>Leva o Ensaio no peito. Garante a tua e chega no ensaio já no clima.</p>
+      </div>
+      <a class="btn btn-coral magnetico" href="https://pag.ae/7ZLGC9516" target="_blank" rel="noopener" data-compra="Camisa oficial do CCE">Quero minha camisa <svg aria-hidden="true"><use href="#seta"/></svg></a>
+    </div>
     <div class="matricula-base">
       <div class="dados revela">
         <h3>Dados do aluno · envie junto com o comprovante</h3>
@@ -1402,11 +1413,11 @@ ul,ol{margin:0;padding:0}
 <div class="modal" id="modal-matricula" role="dialog" aria-modal="true" aria-labelledby="mm-titulo" hidden>
   <div class="modal-caixa mm">
     <button class="modal-fechar" type="button" aria-label="Fechar aviso">×</button>
-    <span class="rotulo">Matrícula · PagSeguro</span>
+    <span class="rotulo" id="mm-rotulo">Matrícula · PagSeguro</span>
     <h3 id="mm-titulo">Pagamento aberto em outra aba.<br><span class="it">Falta só um passo.</span></h3>
-    <p class="mm-plano">Você está se matriculando em: <b id="mm-curso">Curso de Teatro</b></p>
-    <p>Depois de pagar, manda pra gente <strong>seus dados e o comprovante por e-mail</strong>. É assim que a gente completa teu cadastro e te envia as orientações do primeiro dia de aula.</p>
-    <ul class="mm-dados">
+    <p class="mm-plano"><span id="mm-acao">Você está se matriculando em:</span> <b id="mm-curso">Curso de Teatro</b></p>
+    <p id="mm-texto">Depois de pagar, manda pra gente <strong>seus dados e o comprovante por e-mail</strong>. É assim que a gente completa teu cadastro e te envia as orientações do primeiro dia de aula.</p>
+    <ul class="mm-dados" id="mm-dados">
       <li>Nome completo</li><li>Turma/curso e horário</li><li>Idade</li><li>Responsável (se for menor)</li><li>Telefone com DDD</li><li>E-mail</li><li>Comprovante de pagamento</li>
     </ul>
     <div class="mm-acoes">
@@ -1739,18 +1750,39 @@ ul,ol{margin:0;padding:0}
       if(e.key === 'Escape'){ if(modalAberto) fechaModal(); else if(lateral && lateral.classList.contains('aberto')) fechaMenu(); }
     });
 
-    /* matrícula -> PagSeguro + lembrete */
+    /* matrícula / camisa -> PagSeguro + lembrete */
     var mm = document.getElementById('modal-matricula');
+    function listaDados(itens){
+      return itens.map(function(item){ return '<li>' + item + '</li>'; }).join('');
+    }
+    function abreLembrete(href, assunto, corpo){
+      document.getElementById('mm-link').href = href;
+      document.getElementById('mm-email').href = 'mailto:centroculturalensaio@gmail.com?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+      document.getElementById('mm-copiado').textContent = '';
+      setTimeout(function(){ abreModal(mm); }, 250);
+    }
     document.querySelectorAll('[data-pg]').forEach(function(a){
       a.addEventListener('click', function(){
         var plano = a.getAttribute('data-pg');
-        var href = a.getAttribute('href');
+        document.getElementById('mm-rotulo').textContent = 'Matrícula · PagSeguro';
+        document.getElementById('mm-acao').textContent = 'Você está se matriculando em:';
         document.getElementById('mm-curso').textContent = plano;
-        document.getElementById('mm-link').href = href;
+        document.getElementById('mm-texto').innerHTML = 'Depois de pagar, manda pra gente <strong>seus dados e o comprovante por e-mail</strong>. É assim que a gente completa teu cadastro e te envia as orientações do primeiro dia de aula.';
+        document.getElementById('mm-dados').innerHTML = listaDados(['Nome completo','Turma/curso e horário','Idade','Responsável (se for menor)','Telefone com DDD','E-mail','Comprovante de pagamento']);
         var corpo = ['Oi, equipe do CCE!','','Segue meu comprovante de pagamento da matrícula.','','Nome completo: ','Turma/curso e horário: ' + plano,'Idade: ','Nome do responsável (se menor de idade): ','Telefone com DDD: ','E-mail: ','','Anexo: comprovante de pagamento',''].join('\n');
-        document.getElementById('mm-email').href = 'mailto:centroculturalensaio@gmail.com?subject=' + encodeURIComponent('Matrícula – ' + plano) + '&body=' + encodeURIComponent(corpo);
-        document.getElementById('mm-copiado').textContent = '';
-        setTimeout(function(){ abreModal(mm); }, 250);
+        abreLembrete(a.getAttribute('href'), 'Matrícula – ' + plano, corpo);
+      });
+    });
+    document.querySelectorAll('[data-compra]').forEach(function(a){
+      a.addEventListener('click', function(){
+        var item = a.getAttribute('data-compra');
+        document.getElementById('mm-rotulo').textContent = 'Compra · PagSeguro';
+        document.getElementById('mm-acao').textContent = 'Você está comprando:';
+        document.getElementById('mm-curso').textContent = item;
+        document.getElementById('mm-texto').innerHTML = 'Depois de pagar, manda pra gente <strong>seus dados e o comprovante por e-mail</strong> para centroculturalensaio@gmail.com. É assim que a gente confirma o pedido da camisa.';
+        document.getElementById('mm-dados').innerHTML = listaDados(['Nome completo','Tamanho da camisa','Telefone com DDD','Comprovante de pagamento']);
+        var corpo = ['Oi, equipe do CCE!','','Segue meu comprovante de pagamento da camisa oficial.','','Nome completo: ','Tamanho da camisa: ','Telefone com DDD: ','','Anexo: comprovante de pagamento',''].join('\n');
+        abreLembrete(a.getAttribute('href'), 'Compra – Camisa CCE', corpo);
       });
     });
     var copiar = document.getElementById('mm-copiar');
